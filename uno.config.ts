@@ -12,6 +12,10 @@ export default defineConfig({
     presetIcons({
       scale: 1.2,
       warn: true,
+      extraProperties: {
+        'display': 'inline-block',
+        'vertical-align': 'middle',
+      },
     }),
     /**
      * unocss uni-app 小程序预设
@@ -24,11 +28,26 @@ export default defineConfig({
       },
     }),
   ],
+  theme: {
+    breakpoints: {
+      xs: '0px',
+      sm: '480px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      xxl: '1600px',
+    },
+  },
   /**
    * 自定义快捷语句
    * @see https://github.com/unocss/unocss#shortcuts
    */
   shortcuts: [
+    // <p> 统一设置样式快捷指令, 针对不同场景设置字体的大小 颜色 透明度 间距 行高
+    [/^typography-(\d?[a-z]+)-default(?:-([a-z]+))?(?:-(\d+))?-(\d+)$/, ([, s, w, o, l]) =>
+      `outline-none text-${s} text-black font-${w} opacity-${o} leading-${l} tracking-[0.16px]`],
+    [/^typography(?:-(\d?[a-z]+))?(?:-([a-z]+))?(?:-(\d+))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, o, w, l]) =>
+      `outline-none text-${s} text-${c}-${o || 500} font-${w} leading-${l} tracking-[0.16px]`],
     ['center', 'flex justify-center items-center'],
     ['btn', 'px-4 py-1 rounded inline-block bg-teal-600 text-white cursor-pointer hover:bg-teal-700 disabled:cursor-default disabled:bg-gray-600 disabled:opacity-50'],
     ['icon-btn', 'text-[0.9em] inline-block cursor-pointer select-none opacity-75 transition duration-200 ease-in-out hover:opacity-100 hover:text-teal-600 !outline-none'],

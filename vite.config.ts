@@ -1,85 +1,58 @@
-/// <reference types="vitest" />
-
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import uni from '@dcloudio/vite-plugin-uni'
-import Unocss from 'unocss/vite'
+import Uni from '@dcloudio/vite-plugin-uni'
+import UniHelperManifest from '@uni-helper/vite-plugin-uni-manifest'
+import UniHelperPages from '@uni-helper/vite-plugin-uni-pages'
+import UniHelperLayouts from '@uni-helper/vite-plugin-uni-layouts'
+import UniHelperComponents from '@uni-helper/vite-plugin-uni-components'
+
+// import { viteMockServe } from 'vite-plugin-mock'
 import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import UniPages from '@uni-helper/vite-plugin-uni-pages'
-import UniLayouts from '@uni-helper/vite-plugin-uni-layouts'
-import VueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  resolve: {
-    alias: {
-      '~/': `${resolve(__dirname, 'src')}/`,
+export default async () => {
+  const UnoCSS = (await import('unocss/vite')).default
+
+  return defineConfig({
+    resolve: {
+      alias: {
+        '~/': `${resolve(__dirname, 'src')}/`,
+        '@src': `${resolve(__dirname, 'src')}`,
+        '@custom_types': `${resolve(__dirname, 'src/@custom_types')}`,
+      },
     },
-  },
-  plugins: [
-    /**
-     * vite-plugin-uni-pages
-     * @see https://github.com/uni-helper/vite-plugin-uni-pages
-     */
-    UniPages({
-      subPackages: [
-        'src/pages-sub',
-      ],
-    }),
-
-    /**
-     * vite-plugin-uni-layouts
-     * @see https://github.com/uni-helper/vite-plugin-uni-layouts
-     */
-    UniLayouts(),
-
-    /**
-     * unocss
-     * @see https://github.com/antfu/unocss
-     * see unocss.config.ts for config
-     */
-    Unocss(),
-
-    /**
-     * unplugin-auto-import 按需 import
-     * @see https://github.com/antfu/unplugin-auto-import
-     */
-    AutoImport({
-      imports: [
-        'vue',
-        'uni-app',
-      ],
-      dts: true,
-      dirs: [
-        './src/composables',
-      ],
-      vueTemplate: true,
-    }),
-
-    /**
-     * unplugin-vue-components 按需引入组件
-     * 注意：需注册至 uni 之前，否则不会生效
-     * @see https://github.com/antfu/vite-plugin-components
-     */
-    Components({
-      dts: 'src/components.d.ts',
-    }),
-
-    /**
-     * vite-plugin-vue-devtools 增强 Vue 开发者体验
-     * @see https://github.com/webfansplz/vite-plugin-vue-devtools
-     */
-    VueDevTools(),
-
-    uni(),
-  ],
-
-  /**
-   * Vitest
-   * @see https://github.com/vitest-dev/vitest
-   */
-  test: {
-    environment: 'jsdom',
-  },
-})
+    css: {
+      preprocessorOptions: {
+        scss: {
+          silenceDeprecations: ['legacy-js-api'],
+        },
+      },
+    },
+    plugins: [
+      // https://github.com/uni-helper/vite-plugin-uni-manifest
+      UniHelperManifest(),
+      // https://github.com/uni-helper/vite-plugin-uni-pages
+      UniHelperPages({
+        dts: 'src/uni-pages.d.ts',
+      }),
+      // https://github.com/uni-helper/vite-plugin-uni-layouts
+      UniHelperLayouts(),
+      // https://github.com/uni-helper/vite-plugin-uni-components
+      UniHelperComponents({
+        dts: 'src/components.d.ts',
+        directoryAsNamespace: true,
+      }),
+      Uni(),
+      // https://github.com/antfu/unplugin-auto-import
+      AutoImport({
+        imports: ['vue', '@vueuse/core', 'uni-app'],
+        dts: 'src/auto-imports.d.ts',
+        dirs: ['src/composables', 'src/stores', 'src/utils'],
+        vueTemplate: true,
+      }),
+      // https://github.com/antfu/unocss
+      // see unocss.config.ts for config
+      UnoCSS(),
+    ],
+  })
+}
