@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import useStore from '@src/store'
+import useStore from '@src/stores'
 
 const store = useStore()
 
 // update localStorage with state changes
 store.$subscribe((_mutation, state) => {
-  uni.setStorageSync('oa', JSON.stringify(state))
+  uni.setStorageSync('koala', JSON.stringify(state))
 })
 
 // the window height

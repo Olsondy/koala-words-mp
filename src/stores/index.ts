@@ -2,16 +2,15 @@ import { defineStore } from 'pinia'
 import type { Ref } from 'vue'
 import { computed, ref } from 'vue'
 
-import defaults from '@src/store/defaults'
-import type { ActionSheetDict, ISettings, IUser, ToastInstance } from '@src/types'
-import type { TokenType } from '@/api/LoginApi'
+import defaults from '@src/stores/defaults'
+import type { ActionSheetDict, ISettings, IUser, ToastInstance } from '@src/types.ts'
 
 const useStore = defineStore('oa', () => {
   // local storage
-  const storageChat = uni.getStorageSync('oa')
+  const storageLocale = uni.getStorageSync('oa')
   let storage
-  if (storageChat) {
-    storage = JSON.parse(storageChat)
+  if (storageLocale) {
+    storage = JSON.parse(storageLocale)
   }
   // app keyboardHeight height
   const keyboardHeight = ref(0)
@@ -26,8 +25,6 @@ const useStore = defineStore('oa', () => {
   // app data refs
   const userInfo: Ref<IUser> = ref(defaults.defaultUser)
   const settings: Ref<ISettings> = ref(storage?.settings || defaults.defaultSettings)
-  // token
-  const tokenInfo: Ref<TokenType> = ref(ref(uni.getStorageSync('token')))
 
   // ui refs
   const activeSidebarComponent = ref('dashboard')

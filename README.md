@@ -31,7 +31,6 @@
     |- api            // 和后端交互的接口统一定义
     |- compontents    // 组件模块
       |- states       // 公用状态组件
-      |- ui           // 公用UI组件
       |- view         // pages页面相关的模块
     |- composables    // 组合函数
     |- http           // 请求封装

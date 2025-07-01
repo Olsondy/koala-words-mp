@@ -1,0 +1,145 @@
+{
+  "common": {
+    "serverError": "Server error, please try again later",
+    "noMore": "No more",
+    "all": "All",
+    "btn": {
+      "close": "Close",
+      "save": "Save",
+      "saveSuccess": "Save successfully",
+      "delete": "Delete",
+      "deleteSuccess": "Delete successfully",
+      "copySuccess": "Copied successful"
+    },
+    "condition": {
+      "or": "Or"
+    },
+    "input": {
+      "search": "Search"
+    },
+    "noticeNetwork": "The current network is unavailable, please check your network settings",
+    "request": {
+      "offlineTitle": "Offline",
+      "offline": "Login timed out, please log in again!",
+      "refreshTokenFail": "Get token failed, please log in again!"
+    }
+  },
+  "sidebar": {
+    "dashboard": "Home",
+    "document": "Docs",
+    "messages": "Message",
+    "workflow": "Workflow",
+    "contacts": "Contacts",
+    "profile": "Me"
+  },
+  "login": {
+    "welcomeTitle": "Hi，",
+    "welcomeSubTitle": "Welcome to XXOA!",
+    "username": "User",
+    "usernameNotEmpty": "User is required",
+    "password": "Password",
+    "userPasswordNotEmpty": "Password is required",
+    "captcha": "Verify code",
+    "captchaNotEmpty": "Verify code is required",
+    "forgotPwd": "Forgot Password?",
+    "submit": "Login",
+    "success": "Login successfully",
+    "failed": "Login failed",
+    "wechatLoginShortcuts": "WeChat to login"
+  },
+  "signOut": {
+    "title": "Sign out",
+    "noted": "Are you sure you want to log out of your current account?",
+    "tokenInvalidTitle": "Login credentials have expired",
+    "tokenInvalidNoted": "The login credentials have expired, Need to re-login"
+  },
+  "dashboard": {
+    "shortcut": {
+      "title": "Shortcut"
+    },
+    "notice": {
+      "title": "Notice"
+    }
+  },
+  "workflow": {
+    "searchType": {
+      "flowName": "Flow name",
+      "submittedUser": "Submitted user",
+      "searchPlaceholder": "Please enter flow name or submitted user"
+    },
+    "approved": {
+      "tabName": "待审批"
+    },
+    "unApproval": {
+      "tabName": "已审批"
+    },
+    "cc": {
+      "tabName": "被抄送"
+    },
+    "submitted": {
+      "tabName": "已提交"
+    },
+    "status": {
+      "running": "Running",
+      "approve": "Approve",
+      "reject": "Reject",
+      "cancel": "Cancel"
+    }
+  },
+  "profile": {
+    "userDetail": {
+      "username": "UserName"
+    },
+    "workOrder": "WorkOrder",
+    "await": "Todo",
+    "complete": "Completed",
+    "his": "History",
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Dark Mode",
+      "themeDesc": "Apply a theme with dark colors",
+      "language": "Language",
+      "languageDesc": "Select your language preference",
+      "languageConfirmTitle": "Switch language"
+    },
+    "help": {
+      "title": "Help Center"
+    },
+    "security": {
+      "title": "Security"
+    },
+    "about": {
+      "title": "About"
+    }
+  },
+  "contacts": {
+    "searchNavbarTitle": "Search",
+    "userInfoNavbarTitle": "Uer Info",
+    "email": "Email",
+    "mobile": "Mobile",
+    "leader": "Leader",
+    "sendEmail": "Send Email",
+    "call": "Call"
+  },
+  "approval": {
+    "acceptTime": "Received",
+    "approvalTitle": "Approval",
+    "company": "Company",
+    "flowType": "Type",
+    "acceptTimeTitle": "receive Time",
+    "waitTime": "Waiting time for approval",
+    "handleTime": "handle time",
+    "handleTimeSort": "Processing time priority",
+    "copyTime": "Copy time",
+    "copyTimeSort": "Copy time priority",
+    "submitTime": "Submit time",
+    "submitTimeSort": "Submit time priority"
+  },
+  "date": {
+    "year": "year",
+    "month": "month",
+    "day": "day",
+    "hour": "hour",
+    "minute": "minute"
+  }
+}

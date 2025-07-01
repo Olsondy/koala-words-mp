@@ -1,0 +1,147 @@
+{
+  "common": {
+    "serverError": "服务器异常, 请稍后再试",
+    "noMore": "没有更多了",
+    "all": "全部",
+    "btn": {
+      "close": "关 闭",
+      "save": "保 存",
+      "saveSuccess": "保存成功",
+      "delete": "删 除",
+      "deleteSuccess": "删除成功"
+    },
+    "input": {
+      "search": "搜索..."
+    },
+    "condition": {
+      "or": "或者"
+    },
+    "noticeNetwork": "当前网络不可用,请检查你的网络设置",
+    "request": {
+      "offlineTitle": "掉线",
+      "offline": "登录超时，请重新登录!",
+      "refreshTokenFail": "获取Token失败，请重新登录!"
+    }
+  },
+  "sidebar": {
+    "dashboard": "首页",
+    "document": "文档",
+    "messages": "消息",
+    "workflow": "审批流",
+    "contacts": "通讯录",
+    "profile": "设置"
+  },
+  "login": {
+    "welcomeTitle": "你好，",
+    "welcomeSubTitle": "欢迎来到XXOA！",
+    "username": "用户名",
+    "usernameNotEmpty": "用户名不能为空",
+    "password": "密码",
+    "userPasswordNotEmpty": "密码不能为空",
+    "captcha": "验证码",
+    "captchaNotEmpty": "验证码不能为空",
+    "forgotPwd": "忘記密碼?",
+    "submit": "登 录",
+    "success": "登录成功",
+    "failed": "登录失败",
+    "wechatLoginShortcuts": "使用绑定微信快捷登录"
+  },
+  "signOut": {
+    "title": "退出登录",
+    "noted": "确认退出当前账号吗?",
+    "tokenInvalidTitle": "登录会话已失效",
+    "tokenInvalidNoted": "当前登录的会话已失效, 需要重新登录"
+  },
+  "dashboard": {
+    "shortcut": {
+      "title": "快捷入口"
+    },
+    "notice": {
+      "title": "公告"
+    }
+  },
+  "workflow": {
+    "searchType": {
+      "flowName": "流程名称",
+      "submittedUser": "申请人",
+      "searchPlaceholder": "请输入 流程名称、申请人"
+    },
+    "approved": {
+      "tabName": "已审批"
+    },
+    "unApproval": {
+      "tabName": "待审批",
+      "flowName": "财务报销",
+      "submittedUser": "申请人",
+      "submittedTime": "申请时间"
+    },
+    "cc": {
+      "tabName": "被抄送"
+    },
+    "submitted": {
+      "tabName": "已提交"
+    },
+    "status": {
+      "running": "审批中",
+      "approve": "审批通过",
+      "reject": "审批不通过",
+      "cancel": "已取消"
+    }
+  },
+  "profile": {
+    "userDetail": {
+      "username": "用户名"
+    },
+    "workOrder": "工单",
+    "await": "代办",
+    "complete": "已办",
+    "his": "历史",
+    "appearance": {
+      "title": "通用",
+      "theme": "深色设置",
+      "themeDesc": "应用深色主题",
+      "language": "语言",
+      "languageDesc": "选择你的语言偏好",
+      "languageConfirmTitle": "切换语言"
+    },
+    "help": {
+      "title": "帮助中心"
+    },
+    "security": {
+      "title": "账号与安全"
+    },
+    "about": {
+      "title": "关于"
+    }
+  },
+  "contacts": {
+    "searchNavbarTitle": "搜索",
+    "userInfoNavbarTitle": "个人信息",
+    "email": "邮箱",
+    "mobile": "手机",
+    "leader": "上级",
+    "sendEmail": "发邮件",
+    "call": "打电话"
+  },
+  "approval": {
+    "acceptTime": "已接收",
+    "approvalTitle": "审批",
+    "company": "公司主体",
+    "flowType": "类型",
+    "acceptTimeTitle": "接收时间",
+    "waitTime": "等待审批时间",
+    "handleTime": "处理时间",
+    "handleTimeSort": "处理时间优先级",
+    "copyTime": "抄送时间",
+    "copyTimeSort": "抄送时间优先级",
+    "submitTime": "提交时间",
+    "submitTimeSort": "提交时间优先级"
+  },
+  "date": {
+    "year": "年",
+    "month": "月",
+    "day": "天",
+    "hour": "小时",
+    "minute": "分钟"
+  }
+}

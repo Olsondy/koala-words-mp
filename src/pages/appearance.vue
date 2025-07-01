@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { getCurrentInstance, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import useStore from '@src/store'
+import useStore from '@src/stores'
 import { useMessage } from '@/uni_modules/wot-design-uni'
 
 const { t } = useI18n()
@@ -14,7 +14,7 @@ const showChooseLanguage = ref<boolean>(false)
 
 // 动态更新语言标识
 const languageList = computed(() => {
-  return store.languageList.map((language) => {
+  return store.languageList.map((language: any) => {
     return { ...language, color: store.appLocale === language.value ? '#4D80F0' : ' #000000' }
   })
 })
@@ -27,11 +27,11 @@ const selectLanguage = (select: any) => {
         msg: t('profile.appearance.languageConfirmMsg', [select.item?.name]),
       }).then(() => {
         proxy.$i18n.locale = select.item.value
-        uni.setStorageSync('oa_locale', select.item.value)
+        uni.setStorageSync('koala_locale', select.item.value)
         // 更新到缓存
         store.appLocale = select.item.value
         store.$subscribe((_mutation, state) => {
-          uni.setStorageSync('oa', JSON.stringify(state))
+          uni.setStorageSync('koala', JSON.stringify(state))
         })
       })
       .catch(() => {
@@ -46,7 +46,7 @@ const backPage = () => {
 
 <template>
   <wd-message-box />
-  <UiNavbarPage has-navbar has-left-arrow :navbar-title="$t('profile.appearance.title')" :left-click="backPage" >
+  <div>
     <div class="scrollbar-hidden h-full w-full overflow-x-visible overflow-y-scroll scroll-smooth px-2">
       <div class="flex flex-col items-center justify-center">
         <div class="md:w-40% xs:w-full">
@@ -61,7 +61,7 @@ const backPage = () => {
         @select="selectLanguage"
       />
     </div>
-  </UiNavbarPage>
+  </div>
 </template>
 
 <route lang="json">
