@@ -5,9 +5,12 @@ import {
   transformerVariantGroup,
 } from 'unocss'
 import { presetUni } from '@uni-helper/unocss-preset-uni'
+import { animatedUno } from 'animated-unocss'
 
 export default defineConfig({
   presets: [
+    // animatedUno
+    animatedUno(),
     // 由 Iconify 提供支持的纯 CSS 图标解决方案
     presetIcons({
       scale: 1.2,

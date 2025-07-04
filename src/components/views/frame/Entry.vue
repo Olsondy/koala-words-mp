@@ -4,7 +4,7 @@
 <template>
   <div class="h-full flex overflow-hidden xs:relative md:static md:flex-row xs:flex-col">
     <!-- navigation-bar -->
-    <ViewsMenuNavigation class="navigation xs:order-1 md:order-none" />
+    <ViewsMenuNavigation class="navigation xs:order-0 md:order-none" />
 
     <!-- sidebar -->
     <ViewsFrameSidebar

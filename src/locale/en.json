@@ -25,12 +25,9 @@
     }
   },
   "sidebar": {
+    "favorite": "Favorite",
     "dashboard": "Home",
-    "document": "Docs",
-    "messages": "Message",
-    "workflow": "Workflow",
-    "contacts": "Contacts",
-    "profile": "Me"
+    "profile": "Profile"
   },
   "login": {
     "welcomeTitle": "Hi，",

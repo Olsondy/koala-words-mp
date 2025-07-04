@@ -14,7 +14,7 @@ const useStore = defineStore('oa', () => {
   }
   // app keyboardHeight height
   const keyboardHeight = ref(0)
-  const appLocale = ref(uni.getStorageSync('oa_locale'))
+  const appLocale = ref(uni.getStorageSync('koala_locale'))
   // app status refs
   const networkStatus = ref(false)
   const appPlatform = ref('mp-weixin')

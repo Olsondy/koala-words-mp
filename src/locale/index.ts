@@ -5,15 +5,15 @@ import zhHant from './zh-Hant.json'
 
 // 设置国际化
 if (!uni.getStorageSync('koala_locale') && uni.getLocale()) {
-  uni.setStorageSync('oa_locale', uni.getLocale())
+  uni.setStorageSync('koala_locale', uni.getLocale())
 }
-console.log('==========> get app storage localization information', uni.getStorageSync('oa_locale'))
+console.log('==========> get app storage localization information', uni.getStorageSync('koala_locale'))
 
 const i18n = createI18n({
   // 使用 Composition API 模式，则需要将其设置为false
   legacy: false,
   globalInjection: true,
-  locale: uni.getStorageSync('oa_locale'),
+  locale: uni.getStorageSync('koala_locale'),
   messages: {
     'en': {
       ...en,

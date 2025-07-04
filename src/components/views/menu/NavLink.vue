@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{
-  icon: string
+  icon?: string
   title?: string
   notifications?: number
   active?: boolean
@@ -24,7 +24,7 @@ const props = defineProps<{
       >
         <span class="text-[8px]">{{ props.notifications }}</span>
       </div>
-      <p class="mt-1 typography-xs-default-extrabold-40-4" :class="[props.active ? 'app-theme-background-color' : 'text-gray-4']">
+      <p class="typography-xl-default-extrabold-40-4" :class="[props.active ? 'app-theme-background-color underline underline-offset-8px' : 'text-gray-4']">
         {{ props.title }}
       </p>
     </div>

@@ -8,24 +8,16 @@
     {
       "path": "pages/appearance",
       "type": "page"
-    },
-    {
-      "path": "pages/hi",
-      "type": "page"
-    },
-    {
-      "path": "pages/home/notice",
-      "type": "page"
     }
   ],
   "globalStyle": {
-    "navigationBarTitleText": "uni-vitesse",
     "navigationBarBackgroundColor": "@navBgColor",
     "navigationBarTextStyle": "@navTxtStyle",
     "backgroundColor": "@bgColor",
     "backgroundTextStyle": "@bgTxtStyle",
     "backgroundColorTop": "@bgColorTop",
     "backgroundColorBottom": "@bgColorBottom",
+    "navigationStyle": "custom",
     "app-plus": {
       "titleNView": false
     }

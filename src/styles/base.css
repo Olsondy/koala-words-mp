@@ -1,6 +1,7 @@
 page {
+  background-color: #ffffff !important;
   box-sizing: border-box;
-  font-family: "Fredoka","Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Verdana", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif
 }
 
 .app {
