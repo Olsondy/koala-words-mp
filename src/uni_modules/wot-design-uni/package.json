@@ -2,7 +2,7 @@
 	"id": "wot-design-uni",
 	"name": "wot-design-uni",
 	"displayName": "wot-design-uni 基于vue3+Typescript的高颜值组件库",
-	"version": "1.9.1",
+	"version": "1.10.0",
 	"license": "MIT",
 	"description": "一个基于Vue3+TS开发的uni-app组件库，提供70+高质量组件，支持暗黑模式、国际化和自定义主题。",
 	"keywords": [
@@ -14,8 +14,7 @@
     ],
 	"main": "index.ts",
 	"repository": "https://github.com/Moonofweisheng/wot-design-uni.git",
-	"engines": {
-		"HBuilderX": "^3.8.7"
+    "engines": {
 	},
 	"dcloudext": {
 		"type": "component-vue",
@@ -33,7 +32,7 @@
 		"declaration": {
 			"ads": "无",
 			"data": "插件不采集任何数据",
-			"permissions": "无"
+			"permissions": "无 "
 		},
 		"npmurl": "https://www.npmjs.com/package/wot-design-uni"
 	},

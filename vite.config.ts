@@ -25,18 +25,11 @@ export default async () => {
         '@custom_types': `${resolve(__dirname, 'src/@custom_types')}`,
       },
     },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          silenceDeprecations: ['legacy-js-api'],
-        },
-      },
-    },
     plugins: [
       /**
-     * vite-plugin-uni-pages
-     * @see https://github.com/uni-helper/vite-plugin-uni-pages
-     */
+       * vite-plugin-uni-pages
+       * @see https://github.com/uni-helper/vite-plugin-uni-pages
+       */
       UniPages(),
       /**
        * vite-plugin-uni-layouts
@@ -44,29 +37,26 @@ export default async () => {
        */
       UniLayouts(),
       /**
-      * unocss
-      * @see https://github.com/antfu/unocss
-      * see unocss.config.ts for config
-      */
+       * unocss
+       * @see https://github.com/antfu/unocss
+       * see unocss.config.ts for config
+       */
       Unocss(),
       // https://github.com/antfu/unplugin-auto-import
       AutoImport({
-        imports: ['vue', '@vueuse/core', 'uni-app',
-          uniuseAutoImports(),
-          {
-            pinia: ['storeToRefs'],
-          },
-          /**
-           * uni-use-router 更加贴全 vue-router 的跳转方式
-           * @see https://github.com/Ares-Chang/uni-use-router
-           */
-          {
-            'uni-use-router': ['useRoute', 'useRouter'],
-          },
-        ],
+        imports: ['vue', '@vueuse/core', 'uni-app', uniuseAutoImports(), {
+          pinia: ['storeToRefs'],
+        },
+        /**
+         * uni-use-router 更加贴全 vue-router 的跳转方式
+         * @see https://github.com/Ares-Chang/uni-use-router
+         */
+        {
+          'uni-use-router': ['useRoute', 'useRouter'],
+        }],
         dts: true,
         dirs: ['./src/composables', './src/utils'],
-        vueTemplate: true
+        vueTemplate: true,
       }),
       /**
        * unplugin-vue-components 按需引入组件

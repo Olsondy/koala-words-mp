@@ -2,11 +2,11 @@
 
 const showRateInfo = ref(false)
 const activeFavorite = ref(false)
-const defaultFavorite = 'w-6 h-6 i-hugeicons:star text-black'
+const defaultFavorite = 'w-7 h-7 i-hugeicons:star text-black'
 const activeFavoriteClass = ref(defaultFavorite)
 const clickFavorite = () => {
   activeFavorite.value = !activeFavorite.value
-  activeFavoriteClass.value = activeFavorite.value ? 'w-8 h-8 i-lets-icons:star-fill text-amber animated animated-bounce-in' : defaultFavorite
+  activeFavoriteClass.value = activeFavorite.value ? 'w-9 h-9 i-lets-icons:star-fill text-amber animated animated-bounce-in' : defaultFavorite
   toggleDark()
 }
 onMounted(() => {
@@ -75,13 +75,13 @@ export default {
       <div class="flex flex-row h-[15%] items-center justify-center">
         <div class="basis-1/5">
           <div @click="clickFavorite"
-            class="flex items-center justify-center bg-white w-12 h-12 rounded-full cursor-pointer app-theme-shadow">
+            class="flex items-center justify-center bg-white w-14 h-14 rounded-full cursor-pointer app-theme-shadow">
             <i :class="activeFavoriteClass"></i>
           </div>
         </div>
         <div class="basis-4/5">
-          <KoalaBtn sizes="h-12" class="w-full" label="TPO & 词汇真题">
-            <i class="w-5 h-6 i-hugeicons-arrow-right-02 ml-3 animate-route keyframes-route"></i>
+          <KoalaBtn sizes="h-14" class="w-full" label="TPO & 词汇真题">
+            <i class="w-6 h-6 i-hugeicons-arrow-right-02 ml-3 animate-route keyframes-route"></i>
           </KoalaBtn>
         </div>
       </div>

@@ -7,9 +7,9 @@ export const toggleDark = () => isDark.value = !isDark.value
  */
 function useDark() {
   const darkMode = ref(false)
-  const systemInfo = uni.getSystemInfoSync()
-  darkMode.value = systemInfo?.theme === 'dark'
-
+  const appBaseInfo = uni.getAppBaseInfo()
+  console.log('==========> gei app base info', appBaseInfo)
+  darkMode.value = appBaseInfo?.theme === 'dark'
   // #ifdef H5 || MP-WEIXIN
   uni.onThemeChange(res => darkMode.value = res.theme === 'dark')
   // #endif

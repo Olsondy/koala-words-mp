@@ -18,8 +18,8 @@ export default {
       <div class="flex flex-col items-center justify-center basis-3/4">
         <span class="text-[40px] dark:text-black">construction</span>
         <div
-          class=" flex items-center justify-center w-12 h-12 mt-5 bg-white rounded-full cursor-pointer app-theme-shadow">
-          <i class="w-6 h-6 i-hugeicons-volume-high dark:text-black" />
+          class=" flex items-center justify-center w-14 h-14 mt-5 bg-white rounded-full cursor-pointer app-theme-shadow">
+          <i class="w-7 h-7 i-hugeicons-volume-high dark:text-black" />
         </div>
       </div>
       <div class="basis-1/4" @click="hasFlipped = !hasFlipped">
@@ -31,16 +31,16 @@ export default {
     rounded-xl app-theme-shadow backdrop-blur-lg backface-hidden rotate-y-180">
       <div class="h-[20%] mb-2 flex flex-col">
         <div class="flex flex-row items-center mb-3">
-          <div class="mr-4"><span class="text-2xl dark:text-black">prized</span></div>
+          <div class="mr-4"><span class="text-2xl dark:text-black">construction</span></div>
           <div><i class="w-6 h-6 i-hugeicons-volume-high text-gray-5" /></div>
         </div>
-        <div class="h-20">
+        <div class="h-[20%]">
           <div class="flex flex-row items-center mb-3 typography-xs-dark-300-normal-4">
-            <div class="basis-1/3">adj.</div>
+            <div class="basis-1/7">adj.</div>
             <div>珍贵的;宝贵的;</div>
           </div>
           <div class="flex flex-row items-center mb-3 typography-xs-dark-300-normal-4">
-            <div class="basis-1/3">v.</div>
+            <div class="basis-1/7">v.</div>
             <div>珍贵的;宝贵的;</div>
           </div>
         </div>

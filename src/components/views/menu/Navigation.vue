@@ -14,7 +14,7 @@ const statusBarHeight = ref(50)
 const menuBarWidth = ref(0)
 onMounted(() => {
   // #ifdef MP-WEIXIN
-  statusBarHeight.value = uni.getSystemInfoSync().statusBarHeight ?? 0
+  statusBarHeight.value = uni.getWindowInfo().statusBarHeight ?? 0
   const { top, height, width } = uni.getMenuButtonBoundingClientRect()
   // 判断胶囊按钮信息是否成功获取
   if (top && top !== 0 && height && height !== 0 && width && width !== 0) {
@@ -31,7 +31,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex items-center transition-all duration-500 md:h-full md:w-11 xs:w-full xs:flex-row md:flex-col md:py-7"
+  <div class="center leading-3 transition-all duration-500 md:h-full md:w-11 xs:w-full xs:flex-row md:flex-col md:py-7"
     :style="`height: ${navBarHeight}px;margin-top: ${statusBarHeight}px;`">
     <!-- <Logo /> -->
     <!-- main navigation -->
