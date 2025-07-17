@@ -41,6 +41,16 @@ export default defineConfig({
       xxl: '1600px',
     },
   },
+  rules: [
+    ['animate-route', { 'animation': 'routeAnimation 1.5s ease-in-out infinite' }],
+    [/^keyframes-route$/, () => `
+        @keyframes routeAnimation {
+            0% { transform: translateX(0); opacity: 0.6; }
+            50% { transform: translateX(-5px); opacity: 1; }
+            100% { transform: translateX(0); opacity: 0.6; }
+        }`
+      ]
+    ],
   /**
    * 自定义快捷语句
    * @see https://github.com/unocss/unocss#shortcuts
@@ -52,8 +62,7 @@ export default defineConfig({
     [/^typography(?:-(\d?[a-z]+))?(?:-([a-z]+))?(?:-(\d+))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, o, w, l]) =>
       `outline-none text-${s} text-${c}-${o || 500} font-${w} leading-${l} tracking-[0.16px]`],
     ['center', 'flex justify-center items-center'],
-    ['btn', 'px-4 py-1 rounded inline-block bg-teal-600 text-white cursor-pointer hover:bg-teal-700 disabled:cursor-default disabled:bg-gray-600 disabled:opacity-50'],
-    ['icon-btn', 'text-[0.9em] inline-block cursor-pointer select-none opacity-75 transition duration-200 ease-in-out hover:opacity-100 hover:text-teal-600 !outline-none'],
+    ['app-theme-shadow', 'shadow-[0_30px_30px_-15px_rgba(0,0,0,0.2)]'],
   ],
   transformers: [
     transformerDirectives(), // 启用 @apply 功能

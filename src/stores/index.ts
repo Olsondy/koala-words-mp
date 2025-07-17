@@ -5,9 +5,9 @@ import { computed, ref } from 'vue'
 import defaults from '@src/stores/defaults'
 import type { ActionSheetDict, ISettings, IUser, ToastInstance } from '@src/types.ts'
 
-const useStore = defineStore('oa', () => {
+const useStore = defineStore('koala', () => {
   // local storage
-  const storageLocale = uni.getStorageSync('oa')
+  const storageLocale = uni.getStorageSync('koala')
   let storage
   if (storageLocale) {
     storage = JSON.parse(storageLocale)

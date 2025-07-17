@@ -26,11 +26,9 @@ setTimeout(() => {
 </script>
 
 <template>
-  <ViewsFrameEntry />
+  <Entry />
 </template>
 
-<route lang="json">
-{
-  "layout": "main"
-}
+<route lang="yaml">
+  layout: main
 </route>

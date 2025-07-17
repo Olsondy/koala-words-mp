@@ -26,9 +26,9 @@ const activeSidebarName = computed((): any => {
 </script>
 
 <template>
-  <aside class="bg-white h-full flex flex-col overflow-visible transition-all duration-500 md:w-full xs:w-full md:p-0">
-    <Dashboard v-if="store.activeSidebarComponent === 'dashboard'" :navbar-title="activeSidebarName" />
-    <FavoriteList v-if="store.activeSidebarComponent === 'favorite'" :navbar-title="activeSidebarName" />
-    <MySelf v-if="store.activeSidebarComponent === 'my'" :navbar-title="activeSidebarName" />
+  <aside class="h-full flex flex-col overflow-visible transition-all duration-500 md:w-full xs:w-full md:p-0">
+    <Dashboard v-if="store.activeSidebarComponent === 'dashboard'" />
+    <FavoriteList v-if="store.activeSidebarComponent === 'favorite'" />
+    <MySelf v-if="store.activeSidebarComponent === 'my'"/>
   </aside>
 </template>

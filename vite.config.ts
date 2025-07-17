@@ -1,17 +1,21 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
-import Uni from '@dcloudio/vite-plugin-uni'
-import UniHelperManifest from '@uni-helper/vite-plugin-uni-manifest'
-import UniHelperPages from '@uni-helper/vite-plugin-uni-pages'
-import UniHelperLayouts from '@uni-helper/vite-plugin-uni-layouts'
-import UniHelperComponents from '@uni-helper/vite-plugin-uni-components'
+import uni from '@dcloudio/vite-plugin-uni'
+import AutoImport from 'unplugin-auto-import/vite'
+import Components from 'unplugin-vue-components/vite'
+import UniPages from '@uni-helper/vite-plugin-uni-pages'
+import UniLayouts from '@uni-helper/vite-plugin-uni-layouts'
+import { uniuseAutoImports } from '@uni-helper/uni-use'
 
 // import { viteMockServe } from 'vite-plugin-mock'
-import AutoImport from 'unplugin-auto-import/vite'
 
 // https://vitejs.dev/config/
 export default async () => {
-  const UnoCSS = (await import('unocss/vite')).default
+  /**
+   * 为兼容 @dcloudio/vite-plugin-uni 采用 CJS ，而 UnoCSS 只支持 ESM
+   * @see https://github.com/dcloudio/uni-app/issues/4815
+   */
+  const Unocss = await import('unocss/vite').then(i => i.default)
 
   return defineConfig({
     resolve: {
@@ -29,30 +33,50 @@ export default async () => {
       },
     },
     plugins: [
-      // https://github.com/uni-helper/vite-plugin-uni-manifest
-      UniHelperManifest(),
-      // https://github.com/uni-helper/vite-plugin-uni-pages
-      UniHelperPages({
-        dts: 'src/uni-pages.d.ts',
-      }),
-      // https://github.com/uni-helper/vite-plugin-uni-layouts
-      UniHelperLayouts(),
-      // https://github.com/uni-helper/vite-plugin-uni-components
-      UniHelperComponents({
-        dts: 'src/components.d.ts',
-        directoryAsNamespace: true,
-      }),
-      Uni(),
+      /**
+     * vite-plugin-uni-pages
+     * @see https://github.com/uni-helper/vite-plugin-uni-pages
+     */
+      UniPages(),
+      /**
+       * vite-plugin-uni-layouts
+       * @see https://github.com/uni-helper/vite-plugin-uni-layouts
+       */
+      UniLayouts(),
+      /**
+      * unocss
+      * @see https://github.com/antfu/unocss
+      * see unocss.config.ts for config
+      */
+      Unocss(),
       // https://github.com/antfu/unplugin-auto-import
       AutoImport({
-        imports: ['vue', '@vueuse/core', 'uni-app'],
-        dts: 'src/auto-imports.d.ts',
-        dirs: ['src/composables', 'src/stores', 'src/utils'],
-        vueTemplate: true,
+        imports: ['vue', '@vueuse/core', 'uni-app',
+          uniuseAutoImports(),
+          {
+            pinia: ['storeToRefs'],
+          },
+          /**
+           * uni-use-router 更加贴全 vue-router 的跳转方式
+           * @see https://github.com/Ares-Chang/uni-use-router
+           */
+          {
+            'uni-use-router': ['useRoute', 'useRouter'],
+          },
+        ],
+        dts: true,
+        dirs: ['./src/composables', './src/utils'],
+        vueTemplate: true
       }),
-      // https://github.com/antfu/unocss
-      // see unocss.config.ts for config
-      UnoCSS(),
+      /**
+       * unplugin-vue-components 按需引入组件
+       * 注意：需注册至 uni 之前，否则不会生效
+       * @see https://github.com/antfu/vite-plugin-components
+       */
+      Components({
+        dts: 'src/components.d.ts',
+      }),
+      uni(),
     ],
   })
 }
