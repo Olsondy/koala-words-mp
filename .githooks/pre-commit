@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# 保存未提交的更改
+git stash push --keep-index --message "pre-commit auto-stash" --quiet
+
+# 运行 lint-staged
+pnpm lint-staged
+lint_exit_code=$?
+
+# 恢复未提交的更改
+git stash pop --quiet
+
+# 根据 lint 结果退出
+if [ $lint_exit_code -ne 0 ]; then
+  echo "❌ Lint 检查失败，请修复错误后重试"
+  exit 1
+fi
+
+exit 0

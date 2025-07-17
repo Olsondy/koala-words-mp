@@ -27,6 +27,7 @@
 
 ```txt
 ...
+| .githooks           // git commit hooks
 | - src
     |- api            // 和后端交互的接口统一定义
     |- compontents    // 组件模块
