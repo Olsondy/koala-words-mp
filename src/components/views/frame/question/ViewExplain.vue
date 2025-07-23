@@ -63,10 +63,17 @@ const toggleFavoriteOption = (id: string) => {
 }
 </script>
 
+<!-- 允许样式穿透 -->
+<script lang="ts">
+export default {
+  options: { styleIsolation: 'shared' },
+}
+</script>
+
 <template>
   <!-- explain -->
-  <div class="flex flex-col">
-    <div class="h-[90%] flex flex-col overflow-y-auto">
+  <div class="h-full flex flex-col">
+    <div class="h-[70%] flex flex-col overflow-y-auto">
       <div m="t-2 b-2" class="basis-1/5 text-pretty typography-default-sm-normal-90-6">
         Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts that
         archaeologists now study.

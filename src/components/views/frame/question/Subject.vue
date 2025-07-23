@@ -43,13 +43,20 @@ onMounted(() => {
 })
 </script>
 
+<!-- 允许样式穿透 -->
+<script lang="ts">
+export default {
+  options: { styleIsolation: 'shared' },
+}
+</script>
+
 <template>
   <div class="h-full app-bg-color p-3">
     <wd-action-sheet
       v-model="showExplain" title="查看释义" custom-class="explain-panel"
       custom-header-class="explain-header"
     >
-      <ViewExplain :type="props.type" class="h-[75dvh]" />
+      <ViewExplain :type="props.type" class="h-[75vh]" />
     </wd-action-sheet>
     <!-- question -->
     <div class="h-full flex flex-col">
@@ -61,7 +68,7 @@ onMounted(() => {
         Which of the following could best replace 'abandon' in this sentence?
       </div>
       <!-- answer option -->
-      <div class="h-[50%] typography-default-sm-normal-90-4">
+      <div class="h-[45%] typography-default-sm-normal-90-4">
         <div
           v-for="option in answerOptions" :key="option.id" class="mb-3 h-12 center rounded-xl bg-white"
           :class="[checkedAnswer === option.id ? 'conrrect-container' : '']" @click="chooseAnswer(option.id)"
@@ -90,10 +97,10 @@ onMounted(() => {
         </div>
       </div>
       <!-- feature btn  -->
-      <div class="h-[20%] flex items-end">
+      <div class="h-[15%] flex items-end">
         <template v-if="props.type === 'word'">
-          <koala-btn label="查看释义" color="bg-white text-black" w-full @click="toggleExplainPanel" />
-          <koala-btn label="再做一题" class="ml-3" />
+          <koala-btn label="查看释义" color="bg-white text-black" class="w-full" @click="toggleExplainPanel" />
+          <koala-btn label="再做一题" class="ml-3 w-full" />
         </template>
         <template v-else>
           <koala-btn label="'查看释义'" />
@@ -105,9 +112,9 @@ onMounted(() => {
 
 <style scoped lang="scss">
 :deep(.explain-panel) {
-@apply 'h-[88dvh] app-bg-color p-3'
+@apply 'h-[82vh] app-bg-color p-3'
 }
 .conrrect-container {
-@apply 'app-border-color border-1 font-semibold'
+@apply 'app-border-color border-solid border-1 font-semibold'
 }
 </style>

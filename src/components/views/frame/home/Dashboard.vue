@@ -65,7 +65,7 @@ export default {
         </div>
       </div>
     </wd-action-sheet>
-    <div class="h-[75dvh] flex flex-col rounded-lg app-bg-color p-3">
+    <div class="h-[75vh] flex flex-col rounded-lg app-bg-color p-3">
       <div class="h-[5%] center flex flex-row">
         <div class="basis-1/3">
           <div class="flex flex-row items-center justify-center">

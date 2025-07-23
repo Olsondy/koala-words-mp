@@ -10,10 +10,8 @@ declare module 'vue' {
   export interface GlobalComponents {
     Dashboard: typeof import('./components/views/frame/home/Dashboard.vue')['default']
     Entry: typeof import('./components/views/frame/Entry.vue')['default']
-    Explain: typeof import('./components/views/frame/question/Explain.vue')['default']
     FavoriteList: typeof import('./components/views/frame/sidebar/favorite/FavoriteList.vue')['default']
     Header: typeof import('./components/views/frame/sidebar/Header.vue')['default']
-    'koala-btn': typeof import('./components/views/ui/koala-btn.vue')['default']
     KoalaBtn: typeof import('./components/views/ui/KoalaBtn.vue')['default']
     LoadingList: typeof import('./components/views/states/loading-states/LoadingList.vue')['default']
     MySelf: typeof import('./components/views/frame/sidebar/profile/MySelf.vue')['default']
