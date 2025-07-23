@@ -280,7 +280,7 @@ declare global {
   const useRequest: typeof import('@uni-helper/uni-use')['useRequest']
   const useResizeObserver: typeof import('@vueuse/core')['useResizeObserver']
   const useRoute: typeof import('uni-use-router')['useRoute']
-  const useRouter: typeof import('./src/composables/useRouter')['useRouter']
+  const useRouter: typeof import('uni-use-router')['useRouter']
   const useSSRWidth: typeof import('@vueuse/core')['useSSRWidth']
   const useScanCode: typeof import('@uni-helper/uni-use')['useScanCode']
   const useScreenBrightness: typeof import('@uni-helper/uni-use')['useScreenBrightness']
@@ -636,7 +636,7 @@ declare module 'vue' {
     readonly useRequest: UnwrapRef<typeof import('@uni-helper/uni-use')['useRequest']>
     readonly useResizeObserver: UnwrapRef<typeof import('@vueuse/core')['useResizeObserver']>
     readonly useRoute: UnwrapRef<typeof import('uni-use-router')['useRoute']>
-    readonly useRouter: UnwrapRef<typeof import('./src/composables/useRouter')['useRouter']>
+    readonly useRouter: UnwrapRef<typeof import('uni-use-router')['useRouter']>
     readonly useSSRWidth: UnwrapRef<typeof import('@vueuse/core')['useSSRWidth']>
     readonly useScanCode: UnwrapRef<typeof import('@uni-helper/uni-use')['useScanCode']>
     readonly useScreenBrightness: UnwrapRef<typeof import('@uni-helper/uni-use')['useScreenBrightness']>

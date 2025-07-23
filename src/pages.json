@@ -8,6 +8,16 @@
     {
       "path": "pages/appearance",
       "type": "page"
+    },
+    {
+      "path": "pages/more",
+      "type": "page",
+      "layout": "main"
+    },
+    {
+      "path": "pages/question",
+      "type": "page",
+      "layout": "main"
     }
   ],
   "globalStyle": {
@@ -19,7 +29,9 @@
     "backgroundColorBottom": "@bgColorBottom",
     "navigationStyle": "custom",
     "app-plus": {
-      "titleNView": false
+      "titleNView": false,
+      "animationType": "slide-in-right",
+      "animationDuration": 300
     }
   },
   "subPackages": []

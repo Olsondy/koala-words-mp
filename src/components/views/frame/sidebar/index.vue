@@ -3,10 +3,6 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import useStore from '@src/stores'
 
-import FavoriteList from '@src/components/views/frame/sidebar/favorite/FavoriteList.vue'
-import Dashboard from '@/components/views/frame/home/Dashboard.vue'
-import MySelf from '@src/components/views/frame/sidebar/profile/MySelf.vue'
-
 const { t } = useI18n()
 const store = useStore()
 

@@ -11,15 +11,19 @@ export default {
 
 <template>
   <div
-    :class="['card h-full relative cursor-pointer transition-transform duration-700 perspective-1000 perspective-origin-center', hasFlipped && 'rotate-y-180']">
+    class="card relative h-full perspective-1000 perspective-origin-center cursor-pointer transition-transform duration-700"
+    :class="[hasFlipped && 'rotate-y-180']"
+  >
     <!-- front Face -->
-    <div class="absolute inset-0 top-0 left-0 flex flex-col items-center my-2 bg-gradient-to-b from-sky-200/20 to-slate-50 
-    rounded-xl app-theme-shadow backdrop-blur-lg backface-hidden">
-      <div class="flex flex-col items-center justify-center basis-3/4">
-        <span class="text-[40px] dark:text-black">construction</span>
+    <div
+      class="backface-hidden absolute inset-0 left-0 top-0 my-2 flex flex-col items-center rounded-xl from-sky-200/20 to-slate-50 bg-gradient-to-b app-default-shadow backdrop-blur-lg"
+    >
+      <div class="flex basis-3/4 flex-col items-center justify-center">
+        <span class="text-[40px] dark:text-black">abandon</span>
         <div
-          class=" flex items-center justify-center w-14 h-14 mt-5 bg-white rounded-full cursor-pointer app-theme-shadow">
-          <i class="w-7 h-7 i-hugeicons-volume-high dark:text-black" />
+          class="mt-5 h-14 w-14 flex cursor-pointer items-center justify-center rounded-full bg-white app-default-shadow"
+        >
+          <i class="i-hugeicons-volume-high h-7 w-7 dark:text-black" />
         </div>
       </div>
       <div class="basis-1/4" @click="hasFlipped = !hasFlipped">
@@ -27,21 +31,28 @@ export default {
       </div>
     </div>
     <!-- Back Face -->
-    <div class="absolute inset-0 top-0 left-0 flex flex-col my-2 p-4 bg-gradient-to-b from-sky-200/20 to-slate-50 
-    rounded-xl app-theme-shadow backdrop-blur-lg backface-hidden rotate-y-180">
-      <div class="h-[20%] mb-2 flex flex-col">
-        <div class="flex flex-row items-center mb-3">
-          <div class="mr-4"><span class="text-2xl dark:text-black">construction</span></div>
-          <div><i class="w-6 h-6 i-hugeicons-volume-high text-gray-5" /></div>
+    <div
+      class="backface-hidden absolute inset-0 left-0 top-0 my-2 flex flex-col rotate-y-180 rounded-xl from-sky-200/20 to-slate-50 bg-gradient-to-b p-4 app-default-shadow backdrop-blur-lg"
+    >
+      <div class="mb-2 h-[20%] flex flex-col">
+        <div class="mb-3 flex flex-row items-center">
+          <div class="mr-4">
+            <span class="text-2xl dark:text-black">abandon</span>
+          </div>
+          <div><i class="i-hugeicons-volume-high h-6 w-6 text-gray-5" /></div>
         </div>
         <div class="h-[20%]">
-          <div class="flex flex-row items-center mb-3 typography-xs-dark-300-normal-4">
-            <div class="basis-1/7">adj.</div>
-            <div>珍贵的;宝贵的;</div>
+          <div class="mb-3 flex flex-row items-center typography-xs-dark-300-normal-4">
+            <div class="basis-1/7">
+              adj.
+            </div>
+            <div />
           </div>
-          <div class="flex flex-row items-center mb-3 typography-xs-dark-300-normal-4">
-            <div class="basis-1/7">v.</div>
-            <div>珍贵的;宝贵的;</div>
+          <div class="mb-3 flex flex-row items-center typography-xs-dark-300-normal-4">
+            <div class="basis-1/7">
+              v.
+            </div>
+            <div />
           </div>
         </div>
       </div>
@@ -51,25 +62,24 @@ export default {
       <div class="h-[45%] flex items-center justify-center overflow-y-auto overflow-y-scroll">
         <div class="h-full">
           <div class="mb-2 typography-xs-dark-300-normal-4">
-            <span class="text-pretty leading-5.5">The scientist kept his <label class="font-bold">prized</label> fossil
-              in a lockedcase, showing it only to special visitors.</span>
+            <span class="text-pretty leading-5.5">The researchers decided to <label class="font-bold">abandon</label>
+              their initial hypothesis after the
+              new data contradicted their predictions.</span>
           </div>
           <div class="mb-2 typography-xs-gray-500-light-4">
-            <span
-              class="text-pretty leading-5.5">(科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。科学家把他珍贵的化石锁在柜子里，只在特殊来访者面前展示。)从“locked
-              case(上锁的柜子)”和“only
-              tospecialvisitors”可以推断,这个化石是非常珍视的。</span>
+            <span class="text-pretty leading-5.5">研究人员在新数据与他们的预测相矛盾后，决定放弃最初的假设。</span>
           </div>
         </div>
       </div>
       <wd-divider custom-class="customer-divider">
         <span class="typography-xs-dark-300-extralight-4">相关词汇</span>
       </wd-divider>
-      <div class="h-[15%]"></div>
+      <div class="h-[15%]" />
       <div class="flex" @click="hasFlipped = !hasFlipped">
-        <div class="absolute right-0 bottom-3 flex items-center justify-center w-8 h-5 
-        rounded-l-full bg-gradient-to-b from-sky-200/50 border-y border-l border-sky-600">
-          <i class="i-bi-phone-flip w-4 h-4 dark:text-black" />
+        <div
+          class="absolute bottom-3 right-0 h-5 w-8 flex items-center justify-center border-y border-l border-sky-600 rounded-l-full from-sky-200/50 bg-gradient-to-b"
+        >
+          <i class="i-bi-phone-flip h-4 w-4 dark:text-black" />
         </div>
       </div>
     </div>

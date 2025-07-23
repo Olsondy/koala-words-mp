@@ -5,7 +5,9 @@
 
 interface NavigateToOptions {
   url: "/pages/index" |
-       "/pages/appearance";
+       "/pages/appearance" |
+       "/pages/more" |
+       "/pages/question";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

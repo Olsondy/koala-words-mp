@@ -18,21 +18,23 @@ onMounted(() => {
   const { top, height, width } = uni.getMenuButtonBoundingClientRect()
   // 判断胶囊按钮信息是否成功获取
   if (top && top !== 0 && height && height !== 0 && width && width !== 0) {
-    //获取成功进行计算
-    navBarHeight.value = (top - statusBarHeight.value) * 2 + height;
+    // 获取成功进行计算
+    navBarHeight.value = (top - statusBarHeight.value) * 2 + height
     menuBarWidth.value = width
-  } else {
-    //获取失败使用默认的高度
-    navBarHeight.value = store.appPlatform === "android" ? 48 : 40
+  }
+  else {
+    // 获取失败使用默认的高度
+    navBarHeight.value = store.appPlatform === 'android' ? 48 : 40
   }
   // #endif
 })
-
 </script>
 
 <template>
-  <div class="center leading-3 transition-all duration-500 md:h-full md:w-11 xs:w-full xs:flex-row md:flex-col md:py-7"
-    :style="`height: ${navBarHeight}px;margin-top: ${statusBarHeight}px;`">
+  <div
+    class="center leading-3 transition-all duration-500 md:h-full md:w-11 xs:w-full xs:flex-row md:flex-col md:py-7"
+    :style="`height: ${navBarHeight}px;margin-top: ${statusBarHeight}px;`"
+  >
     <!-- <Logo /> -->
     <!-- main navigation -->
     <div class="grow">
@@ -58,8 +60,10 @@ onMounted(() => {
         <ul>
           <!-- toggle dark mode button -->
           <li>
-            <NavLink :icon="store.settings.darkMode ? 'sun' : 'moon'"
-              @click="store.settings.darkMode = !store.settings.darkMode" />
+            <NavLink
+              :icon="store.settings.darkMode ? 'sun' : 'moon'"
+              @click="store.settings.darkMode = !store.settings.darkMode"
+            />
           </li>
         </ul>
       </nav>

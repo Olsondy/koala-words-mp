@@ -8,9 +8,6 @@ store.$subscribe((_mutation, state) => {
   uni.setStorageSync('koala', JSON.stringify(state))
 })
 
-// the window height
-const windowHeight = ref(uni.getWindowInfo().windowHeight)
-
 // 延迟加载行为, 如果需要预加载一些功能可以使用
 setTimeout(() => {
   store.delayLoading = false

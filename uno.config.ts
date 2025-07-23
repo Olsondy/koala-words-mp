@@ -42,27 +42,63 @@ export default defineConfig({
     },
   },
   rules: [
-    ['animate-route', { 'animation': 'routeAnimation 1.5s ease-in-out infinite' }],
+    ['app-color', { color: '#333333' }],
+    ['app-theme-color', { 'background-color': '#333333' }],
+    ['animate-route', { animation: 'routeAnimation 1.5s ease-in-out infinite' }],
     [/^keyframes-route$/, () => `
         @keyframes routeAnimation {
             0% { transform: translateX(0); opacity: 0.6; }
             50% { transform: translateX(-5px); opacity: 1; }
             100% { transform: translateX(0); opacity: 0.6; }
-        }`
-      ]
-    ],
+        }
+    `],
+    ['animate-btn-border', { animation: 'clippath 3s infinite linear' }],
+    [/^keyframes-border$/, () => `
+      @keyframes clippath {
+          0%,
+          100% {
+            clip-path: inset(0 0 98% 0);
+          }
+          25% {
+            clip-path: inset(0 98% 0 0);
+          }
+          50% {
+            clip-path: inset(98% 0 0 0);
+          }
+          75% {
+            clip-path: inset(0 0 0 98%);
+          }
+      }
+    `],
+    ['animate-shine', { animation: 'whiteShine 1s infinite' }],
+    [/^keyframes-shine$/, () => `
+      @keyframes whiteShine {
+        0% { left: -100%; }
+        20% { left: 100%; } 
+        100% { left: 100%; }
+      }
+    `],
+  ],
   /**
    * 自定义快捷语句
    * @see https://github.com/unocss/unocss#shortcuts
    */
   shortcuts: [
     // <p> 统一设置样式快捷指令, 针对不同场景设置字体的大小 颜色 透明度 间距 行高
-    [/^typography-(\d?[a-z]+)-default(?:-([a-z]+))?(?:-(\d+))?-(\d+)$/, ([, s, w, o, l]) =>
-      `outline-none text-${s} text-black font-${w} opacity-${o} leading-${l} tracking-[0.16px]`],
+    [/^typography-default-(\d?[a-z]+)(?:-([a-z]+))?(?:-(\d+))?-(\d+)$/, ([, s, w, o, l]) =>
+      `outline-none text-[#333333] text-${s} font-${w} opacity-${o} leading-${l} tracking-[0.16px]`],
     [/^typography(?:-(\d?[a-z]+))?(?:-([a-z]+))?(?:-(\d+))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, o, w, l]) =>
       `outline-none text-${s} text-${c}-${o || 500} font-${w} leading-${l} tracking-[0.16px]`],
     ['center', 'flex justify-center items-center'],
-    ['app-theme-shadow', 'shadow-[0_30px_30px_-15px_rgba(0,0,0,0.2)]'],
+    ['app-default-shadow', 'shadow-[0_30px_30px_-15px_rgba(0,0,0,0.2)]'],
+    ['app-text-color', 'text-[#333333]'],
+    ['app-bg-color', 'bg-[#F2F2EE]'],
+    ['app-nav-bg-color', 'bg-[#333333]'],
+    ['app-border-color', 'border-[#333333]'],
+    ['app-active-color', 'text-[#F59100]'],
+    ['app-text-active-color', 'text-[#825000]'],
+    ['app-text-error-color', 'text-[#F95122]'],
+    ['app-text-success-color', 'text-[#2CA470]'],
   ],
   transformers: [
     transformerDirectives(), // 启用 @apply 功能

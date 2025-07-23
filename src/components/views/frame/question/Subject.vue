@@ -1,0 +1,113 @@
+<script setup lang="ts">
+const props = defineProps<{ type?: string }>()
+
+const showExplain = ref(false)
+const toggleExplainPanel = () => {
+  showExplain.value = !showExplain.value
+}
+
+provide('toggleExplain', toggleExplainPanel)
+const answerOptions = ref([
+  {
+    id: '1',
+    name: '(A)',
+    word: 'occupy',
+    translate: '占据',
+  },
+  {
+    id: '2',
+    name: '(B)',
+    word: 'desert',
+    translate: '遗弃',
+  },
+  {
+    id: '3',
+    name: '(C)',
+    word: 'rebuild',
+    translate: '重建',
+  },
+  {
+    id: '4',
+    name: '(D)',
+    word: 'expand',
+    translate: '扩张',
+  },
+])
+const checkedAnswer = ref('')
+const correctAnswer = ref('2')
+const chooseAnswer = (id: string) => {
+  checkedAnswer.value = id
+}
+onMounted(() => {
+
+})
+</script>
+
+<template>
+  <div class="h-full app-bg-color p-3">
+    <wd-action-sheet
+      v-model="showExplain" title="查看释义" custom-class="explain-panel"
+      custom-header-class="explain-header"
+    >
+      <ViewExplain :type="props.type" class="h-[75dvh]" />
+    </wd-action-sheet>
+    <!-- question -->
+    <div class="h-full flex flex-col">
+      <div m="t-2 b-1" class="h-[15%] text-pretty typography-default-sm-normal-90-7">
+        Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts that
+        archaeologists now study.
+      </div>
+      <div class="h-[10%] text-pretty text-sm app-text-active-color leading-4">
+        Which of the following could best replace 'abandon' in this sentence?
+      </div>
+      <!-- answer option -->
+      <div class="h-[50%] typography-default-sm-normal-90-4">
+        <div
+          v-for="option in answerOptions" :key="option.id" class="mb-3 h-12 center rounded-xl bg-white"
+          :class="[checkedAnswer === option.id ? 'conrrect-container' : '']" @click="chooseAnswer(option.id)"
+        >
+          <div class="w-full flex flex-row" p="x-4 y-2">
+            <div class="flex basis-1/9 items-center">
+              <label>{{ option.name }}</label>
+            </div>
+            <div class="flex basis-2/3 items-center">
+              <label class="mr-1">{{ option.word }}</label>
+            </div>
+            <div class="flex basis-1/3 items-center justify-end">
+              <i
+                v-if="checkedAnswer === option.id && correctAnswer === option.id" :key="option.id"
+                class="i-hugeicons-tick-01 animated animated-bounce-in h-6 w-6 app-text-success-color"
+              />
+              <i
+                v-if="checkedAnswer === option.id && correctAnswer !== option.id"
+                class="i-hugeicons-multiplication-sign animated h-6 w-6 animate-head-shake app-text-error-color"
+              />
+            </div>
+          </div>
+        </div>
+        <div v-if="checkedAnswer" class="mt-6 typography-sm-gray-900-medium-4">
+          正确答案: B
+        </div>
+      </div>
+      <!-- feature btn  -->
+      <div class="h-[20%] flex items-end">
+        <template v-if="props.type === 'word'">
+          <koala-btn label="查看释义" color="bg-white text-black" w-full @click="toggleExplainPanel" />
+          <koala-btn label="再做一题" class="ml-3" />
+        </template>
+        <template v-else>
+          <koala-btn label="'查看释义'" />
+        </template>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+:deep(.explain-panel) {
+@apply 'h-[88dvh] app-bg-color p-3'
+}
+.conrrect-container {
+@apply 'app-border-color border-1 font-semibold'
+}
+</style>

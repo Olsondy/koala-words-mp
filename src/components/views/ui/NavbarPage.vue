@@ -1,31 +1,36 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import useStore from '@src/stores'
 
 const props = defineProps<{
   hasNavbar?: boolean
-  whiteBackground?: boolean
   navbarTitle?: string
   hasLeftArrow?: boolean
   leftDisabled?: boolean
   leftClick?: () => void
 }>()
-const windowHeight = ref(uni.getWindowInfo().windowHeight)
-const navBarTop = ref(30) // 内边距高度，单位px
-const navBarHeight = ref(70) // navbar的高度，单位px
-const hasNavigationHeight = ref(0) // 是否是底部有导航组件高度
 
+const store = useStore()
+const windowHeight = ref(uni.getWindowInfo().windowHeight)
+const navBarHeight = ref(40) // navbar的高度，单位px
+const navBarTop = ref(30) // 内边距高度，单位px
+const statusBarHeight = ref(50)
+const menuBarWidth = ref(0)
 onMounted(() => {
-  const navigationContainer = uni.createSelectorQuery().select('.navigation')
-  navigationContainer.boundingClientRect((data: any) => {
-    if (data?.height) {
-      // console.log('================== header height', data.height)
-      hasNavigationHeight.value = data.height
-    }
-  }).exec()
   // #ifdef MP-WEIXIN
-  const menuButtonInfo = uni.getMenuButtonBoundingClientRect()
-  navBarTop.value = menuButtonInfo.top
-  navBarHeight.value = menuButtonInfo.height
+  statusBarHeight.value = uni.getWindowInfo().statusBarHeight ?? 0
+  const { top, height, width } = uni.getMenuButtonBoundingClientRect()
+  // 判断胶囊按钮信息是否成功获取
+  if (top && top !== 0 && height && height !== 0 && width && width !== 0) {
+    // 获取成功进行计算
+    navBarHeight.value = (top - statusBarHeight.value) * 2 + height
+    menuBarWidth.value = width
+    navBarTop.value = top
+  }
+  else {
+    // 获取失败使用默认的高度
+    navBarHeight.value = store.appPlatform === 'android' ? 48 : 40
+  }
   // #endif
 })
 </script>
@@ -38,22 +43,16 @@ export default {
 </script>
 
 <template>
-  <div class="default-layout xs:block md:hidden">
-    <div class="xs:block md:hidden">
-      <wd-navbar
-        v-if="props.hasNavbar"
-        :left-arrow="hasLeftArrow"
-        :left-disabled="leftDisabled"
-        :title="props.navbarTitle"
-        :custom-class="props.whiteBackground ? `bg-color-none` : `bg-color-primary`"
-        :custom-style="`padding-top:${navBarTop}px;height: ${navBarHeight}px; !important;`"
-        :bordered="false"
-        @click-left="props.leftClick"
-      />
-    </div>
+  <div class="xs:block md:hidden">
+    <wd-navbar
+      v-if="props.hasNavbar" :left-arrow="hasLeftArrow" :left-disabled="leftDisabled"
+      :title="props.navbarTitle" :custom-class="isDark ? `bg-color-dark` : `bg-color-white`"
+      :custom-style="`padding-top:${statusBarHeight}px;height: ${navBarHeight}px; !important;`" :bordered="false"
+      @click-left="props.leftClick"
+    />
     <!-- container -->
-    <div class="overflow-y-auto" :style="`height: ${windowHeight - navBarHeight - navBarTop - hasNavigationHeight}px`">
-      <slot />
+    <div class="overflow-y-auto" :style="`height: ${windowHeight - navBarHeight - statusBarHeight}px`">
+      <slot/>
     </div>
   </div>
 </template>
@@ -61,16 +60,23 @@ export default {
 <style scoped lang="scss">
 :deep(.wd-navbar__title) {
   display: flex;
-  justify-content: center;
+  justify-content: start;
   align-items: center;
-  color: #ffffff;
+  font-size: 20px;
+  font-weight: normal;
 }
 
-:deep(.bg-color-primary) {
-  background-color: $uni-color-primary;
+:deep(.bg-color-dark) {
+  @apply 'app-nav-bg-color'
 }
 
-:deep(.bg-color-none) {
-  background: no-repeat 150px 150px url('https://6f66-office-auto-0gzi6b7t9c656150-1258449653.tcb.qcloud.la/app-bg.jpeg?sign=de6102fd47595cf9c3f9c76870f23108&t=1726923879')
+:deep(.bg-color-dark) {
+  .wd-navbar__title,.wd-navbar__arrow {
+    @apply 'text-white!'
+  }
+}
+
+:deep(.bg-color-white) {
+  @apply 'bg-white text-black'
 }
 </style>
