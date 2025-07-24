@@ -2,12 +2,12 @@
   "pages": [
     {
       "path": "pages/index",
-      "type": "home",
-      "layout": "main"
+      "type": "home"
     },
     {
-      "path": "pages/appearance",
-      "type": "page"
+      "path": "pages/container",
+      "type": "page",
+      "layout": "main"
     },
     {
       "path": "pages/more",
@@ -18,6 +18,10 @@
       "path": "pages/question",
       "type": "page",
       "layout": "main"
+    },
+    {
+      "path": "pages/splash",
+      "type": "page"
     }
   ],
   "globalStyle": {

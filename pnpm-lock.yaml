@@ -130,9 +130,6 @@ devDependencies:
   '@uni-helper/unocss-preset-uni':
     specifier: ^0.2.10
     version: 0.2.11(@unocss/preset-legacy-compat@66.3.3)(@unocss/preset-mini@66.3.3)(@unocss/rule-utils@66.3.3)(unocss-applet@0.10.0)(unocss@0.65.4)
-  '@uni-helper/vite-plugin-uni-components':
-    specifier: ^0.2.0
-    version: 0.2.0
   '@uni-helper/vite-plugin-uni-layouts':
     specifier: ^0.1.10
     version: 0.1.10
@@ -4639,23 +4636,6 @@ packages:
       unocss-applet: 0.10.0(@unocss/core@66.3.3)(@unocss/preset-mini@66.3.3)(@unocss/preset-wind3@66.3.3)(unocss@0.65.4)
     dev: true
 
-  /@uni-helper/vite-plugin-uni-components@0.2.0:
-    resolution: {integrity: sha512-h/rV8Z3N+wus/ZviYzkdRePNSUlkndn5H+wVC17ZXmG+2mqmUfLJdGskzrCbgE7Y1TT7u8E9yMz8Ah/RwMf0GQ==}
-    dependencies:
-      '@antfu/utils': 0.7.10
-      '@rollup/pluginutils': 5.2.0
-      chokidar: 3.6.0
-      debug: 4.4.1
-      fast-glob: 3.3.3
-      local-pkg: 0.4.3
-      magic-string: 0.30.17
-      minimatch: 8.0.4
-      resolve: 1.22.10
-    transitivePeerDependencies:
-      - rollup
-      - supports-color
-    dev: true
-
   /@uni-helper/vite-plugin-uni-layouts@0.1.10:
     resolution: {integrity: sha512-RJdGmJjZtpKNVfShiKYZrualMxdi+i8uh7zpPG+X3lzf6wyKSJgWwVAj3GUdqeE/QUEncNPmj2sqwuyeLXPxbA==}
     dependencies:
@@ -9018,11 +8998,6 @@ packages:
     resolution: {integrity: sha512-FMJTLMXfCLMLfJxcX9PFqX5qD88Z5MRGaZCVzfuqeZSPsyiBzs+pahDQjbIWz2QIzPZz0NX9Zy4FX3lmK6YHIg==}
     engines: {node: '>= 12.13.0'}
 
-  /local-pkg@0.4.3:
-    resolution: {integrity: sha512-SFppqq5p42fe2qcZQqqEOiVRXl+WCP1MdT6k7BDEW1j++sp5fIY+/fdRQitvKgB5BrBcmrs5m/L0v2FrU5MY1g==}
-    engines: {node: '>=14'}
-    dev: true
-
   /local-pkg@0.5.1:
     resolution: {integrity: sha512-9rrA30MRRP3gBD3HTGnC6cDFpaE1kVDWxWgqWJUN0RvDNAo+Nz/9GxB+nHOH0ifbVFy0hSA1V6vFDvnx54lTEQ==}
     engines: {node: '>=14'}
@@ -9247,13 +9222,6 @@ packages:
     resolution: {integrity: sha512-J7p63hRiAjw1NDEww1W7i37+ByIrOWO5XQQAzZ3VOcL0PNybwpfmV/N05zFAzwQ9USyEcX6t3UO+K5aqBQOIHw==}
     dependencies:
       brace-expansion: 1.1.12
-    dev: true
-
-  /minimatch@8.0.4:
-    resolution: {integrity: sha512-W0Wvr9HyFXZRGIDgCicunpQ299OKXs9RgZfaukz4qAW/pJhcpUfupc9c+OObPOFueNy8VSrZgEmDtk6Kh4WzDA==}
-    engines: {node: '>=16 || 14 >=14.17'}
-    dependencies:
-      brace-expansion: 2.0.2
     dev: true
 
   /minimatch@9.0.1:

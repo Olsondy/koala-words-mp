@@ -20,12 +20,49 @@ setTimeout(() => {
 // if (userRes && userRes?.success) {
 //   userInfo = userRes.data
 // }
+
+const list = ref(
+  Array.from({
+    length: 5,
+  }).map((item, index) => {
+    return {
+      text: `Slide ${index + 1}`,
+      id: index + 1,
+    }
+  }),
+)
+</script>
+
+<!-- 允许样式穿透 -->
+<script lang="ts">
+export default {
+  options: { styleIsolation: 'shared' },
+}
 </script>
 
 <template>
-  <Entry />
+  <div>
+    <z-swiper grab-cursor>
+      <z-swiper-item v-for="item in list" :key="item.id">
+        <view class="swiper-item">
+          {{ item.text }}
+        </view>
+      </z-swiper-item>
+    </z-swiper>
+  </div>
 </template>
 
-<route lang="yaml">
-  layout: main
-</route>
+<style lang="scss" scoped>
+  .swiper-item {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+</style>
+
+<style lang="scss">
+
+</style>

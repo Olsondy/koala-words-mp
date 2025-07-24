@@ -7,6 +7,7 @@ onLaunch(() => {
   console.log('App Launch')
 
   // 平台参数
+  // #ifndef MP-WEIXIN
   uni.getSystemInfo({
     success(res) {
       const platform = res.osName
@@ -15,6 +16,29 @@ onLaunch(() => {
       store.appPlatform = platform
     },
   })
+  // #endif
+  // #ifdef MP-WEIXIN
+  const deviceInfo = uni.getDeviceInfo() as any
+  console.log('================> current device', deviceInfo)
+  uni.setStorageSync('platform', JSON.stringify(deviceInfo?.osName))
+  store.appPlatform = deviceInfo?.osName
+  // #endif
+  // 检查是否首次启动
+  const firstLaunch = uni.getStorageSync('firstLaunch')
+  if (!firstLaunch) {
+    // 首次启动，显示开屏页
+    uni.navigateTo({
+      url: '/pages/splash',
+    })
+    // 存储首次启动标识
+    uni.setStorageSync('firstLaunch', JSON.stringify('ok'))
+  }
+  else {
+    // 非首次启动，直接跳转到主页
+    uni.reLaunch({
+      url: '/pages/index', // 主页路径
+    })
+  }
 })
 
 onShow(async () => {
