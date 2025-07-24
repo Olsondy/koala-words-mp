@@ -44,6 +44,21 @@ export default defineConfig({
   rules: [
     ['app-color', { color: '#333333' }],
     ['app-theme-color', { 'background-color': '#333333' }],
+    // 词汇毛玻璃效果
+    ['glass', {
+      'background': 'rgba(255, 255, 255, 0.1)',
+      'backdrop-filter': 'blur(10px)',
+      '-webkit-backdrop-filter': 'blur(10px)', // 兼容 Safari
+      'border': '1px solid rgba(255, 255, 255, 0.2)',
+    }],
+    // 带阴影的增强版
+    ['glass-shadow', {
+      'background': 'rgba(255, 255, 255, 0.1)',
+      'backdrop-filter': 'blur(12px) saturate(160%)',
+      '-webkit-backdrop-filter': 'blur(12px) saturate(160%)',
+      'box-shadow': '0 4px 30px rgba(0, 0, 0, 0.1)',
+      'border': '1px solid rgba(255, 255, 255, 0.3)',
+    }],
     ['animate-route', { animation: 'routeAnimation 1.5s ease-in-out infinite' }],
     [/^keyframes-route$/, () => `
         @keyframes routeAnimation {
@@ -87,12 +102,18 @@ export default defineConfig({
     // <p> 统一设置样式快捷指令, 针对不同场景设置字体的大小 颜色 透明度 间距 行高
     [/^typography-default-(\d?[a-z]+)(?:-([a-z]+))?(?:-(\d+))?-(\d+)$/, ([, s, w, o, l]) =>
       `outline-none text-[#333333] text-${s} font-${w} opacity-${o} leading-${l} tracking-[0.16px]`],
-    [/^typography(?:-(\d?[a-z]+))?(?:-([a-z]+))?(?:-(\d+))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, o, w, l]) =>
-      `outline-none text-${s} text-${c}-${o || 500} font-${w} leading-${l} tracking-[0.16px]`],
+    [/^typography(?:-(\d?[a-z]+))?(?:-(\[.+\]))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, w, l]) =>
+      `outline-none text-${s} text-${c} font-${w} leading-${l} tracking-[0.16px]`],
+    [/^typography(?:-(\d?[a-z]+))?(?:-([a-z]+))?(?:-(\d+))?(?:-([a-z]+))?-(\d+)$/, ([, s, c, o, w, l]) => {
+      return `outline-none text-${s} text-${c}-${o || 500} font-${w} leading-${l} tracking-[0.16px]`
+    }],
+    ['glass-panel', 'glass-shadow'],
     ['center', 'flex justify-center items-center'],
     ['app-default-shadow', 'shadow-[0_30px_30px_-15px_rgba(0,0,0,0.2)]'],
     ['app-text-color', 'text-[#333333]'],
+    ['app-text-sub-color', 'text-[#DCDCDC]'],
     ['app-bg-color', 'bg-[#F2F2EE]'],
+    ['app-bg-white-color', 'bg-[#F4F2EE]'],
     ['app-nav-bg-color', 'bg-[#333333]'],
     ['app-border-color', 'border-[#333333]'],
     ['app-active-color', 'text-[#F59100]'],

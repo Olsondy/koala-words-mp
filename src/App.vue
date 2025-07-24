@@ -79,6 +79,9 @@ onHide(() => {
 <style lang="scss">
 @import '@src/styles/base.css';
 @import '@src/styles/customer.scss';
+// zebra swiper样式
+@import '@zebra-ui/swiper/index.scss';
+@import "@zebra-ui/swiper/modules/pagination/pagination.scss";
 
 uni-page,
 uni-page-body {

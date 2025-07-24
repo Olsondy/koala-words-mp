@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import ZSwiper from '@zebra-ui/swiper/components/z-swiper/z-swiper.vue'
+import ZSwiperItem from '@zebra-ui/swiper/components/z-swiper-item/z-swiper-item.vue'
+import { Pagination } from '@zebra-ui/swiper/modules'
+
 import useStore from '@src/stores'
 
 const store = useStore()
@@ -21,16 +25,66 @@ setTimeout(() => {
 //   userInfo = userRes.data
 // }
 
+const modules = ref([Pagination])
 const list = ref(
   Array.from({
     length: 5,
   }).map((item, index) => {
     return {
-      text: `Slide ${index + 1}`,
+      book: `Slide ${index + 1}`,
+      bookName: `Slide ${index + 1}`,
       id: index + 1,
     }
   }),
 )
+const onSetTranslate = (swiper: { slides: string | any[] }, translate: any) => {
+  const scaleStep = 0.2
+  const zIndexMax = swiper.slides.length
+  // 循环遍历每个swiper-item
+  for (let i = 0; i < swiper.slides.length; i += 1) {
+    const slideEl = swiper.slides[i]
+    // 每个swiper-item的进度
+    const slideProgress = swiper.slides[i].progress
+    const absProgress = Math.abs(slideProgress)
+    let modify = 1
+    if (absProgress > 1) {
+      modify = (absProgress - 1) * 0.3 + 1
+    }
+    // 计算swiper-item的样式 (这里只显示前后卡片)
+    let translate = '0%'
+    if (slideProgress === 0 || Math.abs(slideProgress) === 1) {
+      translate = `${slideProgress * modify * 80}%`
+    }
+    // console.log('====================', slideProgress)
+    const scale = 1 - absProgress * scaleStep
+    const zIndex = zIndexMax - Math.abs(Math.round(slideProgress))
+    // 最终赋值给swiper-item的样式
+    const slideTransform = `translateX(${translate}) scale(${scale})`
+    slideEl.style.transform = slideTransform
+    slideEl.style.zIndex = zIndex
+    if (absProgress > 3) {
+      slideEl.style.opacity = 0
+    }
+    else {
+      slideEl.style.opacity = 1
+    }
+  }
+}
+
+const onSetTransition = (swiper: { slides: any[] }, duration: any) => {
+  swiper.slides.forEach((el) => {
+    // 为每个swiper-item设置transitionDuration
+    el.style.transitionDuration = `${duration}ms`
+  })
+}
+
+const toWord = () => {
+  uni.reLaunch({
+    url: '/pages/container', // 主页路径
+  })
+  // 跳转到我的菜单下
+  store.activeSidebarComponent = 'my'
+}
 </script>
 
 <!-- 允许样式穿透 -->
@@ -41,28 +95,43 @@ export default {
 </script>
 
 <template>
-  <div>
-    <z-swiper grab-cursor>
-      <z-swiper-item v-for="item in list" :key="item.id">
-        <view class="swiper-item">
-          {{ item.text }}
-        </view>
-      </z-swiper-item>
-    </z-swiper>
+  <div class="h-full w-full bg-[url('./src/assets/images/book_bg.png')] bg-cover">
+    <div class="h-full center flex-col glass-panel">
+      <div class="h-[15%] flex flex-col items-center justify-end">
+        <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
+        <label class="typography-sm-[#6b6b6b]-normal-5 mb-5">随时可更换词汇</label>
+      </div>
+      <div class="h-[70%]">
+        <ZSwiper
+          :modules="modules" slides-per-view="auto" grab-cursor centered-slides pagination watch-slides-progress
+          :custom-style="{ height: '550px' }" @set-translate="onSetTranslate" @set-transition="onSetTransition"
+        >
+          <ZSwiperItem v-for="item in list" :key="item.id">
+            <div class="h-full w-full flex items-start justify-center">
+              <!-- book container -->
+              <div class="h-[90%] w-[280px] flex flex-col items-center justify-start rounded-2xl bg-white pt-15">
+                <!-- {{ item.text }} -->
+                <div
+                  class="h-[55%] w-[60%] center flex-col rounded-lg bg-[url('./src/assets/images/IELTS.png')] bg-cover"
+                >
+                  <!-- <label class="mb-5">{{ item.book }}</label>
+                  <label>{{ item.bookName }}</label> -->
+                </div>
+                <div class="h-[20%] center">
+                  <label class="typography-xs-[#6b6b6b]-normal-0">学习进度 100%</label>
+                </div>
+                <div class="w-[60%]">
+                  <koala-btn animate-class="border-animate" label="开始学习" sizes="large" @click="toWord" />
+                </div>
+              </div>
+            </div>
+          </ZSwiperItem>
+        </ZSwiper>
+      </div>
+    </div>
   </div>
 </template>
 
 <style lang="scss" scoped>
-  .swiper-item {
-    width: 100%;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    user-select: none;
-  }
-</style>
-
-<style lang="scss">
 
 </style>
