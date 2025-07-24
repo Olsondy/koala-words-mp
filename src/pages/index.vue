@@ -95,11 +95,11 @@ export default {
 </script>
 
 <template>
-  <div class="h-full w-full bg-[url('./src/assets/images/book_bg.png')] bg-cover">
+  <div class="h-full w-full bg-[url('./src/assets/images/index_bg.png')] bg-cover">
     <div class="h-full center flex-col glass-panel">
       <div class="h-[15%] flex flex-col items-center justify-end">
         <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
-        <label class="typography-sm-[#6b6b6b]-normal-5 mb-5">随时可更换词汇</label>
+        <label class="typography-sm-[#dcdcdc]-normal-5 mb-5">随时可更换词汇</label>
       </div>
       <div class="h-[70%]">
         <ZSwiper
@@ -118,7 +118,7 @@ export default {
                   <label>{{ item.bookName }}</label> -->
                 </div>
                 <div class="h-[20%] center">
-                  <label class="typography-xs-[#6b6b6b]-normal-0">学习进度 100%</label>
+                  <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
                 </div>
                 <div class="w-[60%]">
                   <koala-btn animate-class="border-animate" label="开始学习" sizes="large" @click="toWord" />
