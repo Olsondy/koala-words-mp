@@ -28,10 +28,6 @@ export default {
 
 <template>
   <view class="h-full w-full bg-white">
-    <!-- <div
-      class="poster absolute left-0 top-0 h-full w-full bg-[url('./src/assets/images/start.png')] bg-cover bg-center object-fill"
-      :class="{ hidden: videoReady }"
-    /> -->
     <div :class="{ hidden: videoReady }" class="poster absolute left-0 top-0 h-full w-full center">
       <image
         src="@src/assets/images/logo.png" alt=""

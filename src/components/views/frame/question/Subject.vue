@@ -52,12 +52,15 @@ export default {
 
 <template>
   <div class="h-full app-bg-color p-3">
-    <wd-action-sheet
-      v-model="showExplain" title="查看释义" custom-class="explain-panel"
-      custom-header-class="explain-header"
+    <wd-popup
+      v-model="showExplain" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable
+      custom-class="explain-panel"
     >
-      <ViewExplain :type="props.type" class="h-[75vh]" />
-    </wd-action-sheet>
+      <div class="m-1">
+        <label for="查看释义" class="typography-default-lg-normal-900-0">查看释义</label>
+      </div>
+      <ViewExplain :type="props.type" class="mt-5 h-[75vh]" />
+    </wd-popup>
     <!-- question -->
     <div class="h-full flex flex-col">
       <div m="t-2 b-1" class="h-[15%] text-pretty typography-default-sm-normal-90-7">
@@ -112,7 +115,7 @@ export default {
 
 <style scoped lang="scss">
 :deep(.explain-panel) {
-@apply 'h-[82vh] app-bg-color p-3'
+@apply 'h-[82vh] app-bg-color! p-3'
 }
 .conrrect-container {
 @apply 'app-border-color border-solid border-1 font-semibold'

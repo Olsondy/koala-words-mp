@@ -83,7 +83,6 @@ const toContainer = () => {
   })
   // 跳转到我的菜单下
   store.activeSidebarComponent = 'my'
-  store.hasBackground = true
 }
 </script>
 

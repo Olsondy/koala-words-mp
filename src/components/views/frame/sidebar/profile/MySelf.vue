@@ -4,13 +4,24 @@ import useStore from '@src/stores'
 import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
 
 // const { t } = useI18n()
-// const store = useStore()
+const store = useStore()
 // const message = useMessage()
 // const toast = useToast()
+const currentUserProcess = ref('0%')
+onMounted(() => {
+  currentUserProcess.value = '80%'
+})
+
 const switchBook = () => {
   uni.reLaunch({
     url: '/pages/index', // 主页路径
   })
+}
+const toUseDuration = () => {
+  uni.reLaunch({
+    url: '/pages/duration', // 主页路径
+  })
+  store.activeSidebarComponent = ''
 }
 </script>
 
@@ -48,7 +59,7 @@ export default {
       </div>
     </div>
     <div class="h-[85%] w-full flex flex-col app-bg-color" p="x-3 y-4">
-      <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white">
+      <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
         <div class="center basis-1/4 p-3">
           <div class="h-13 w-14 bg-[url(./src/assets/images/vip0.png)] bg-cover" />
         </div>
@@ -89,7 +100,7 @@ export default {
           <div class="mt-5 w-full flex flex-row">
             <div class="loader w-2/3">
               <div class="loading-bar-background">
-                <div class="loading-bar">
+                <div class="loading-bar" :style="{ '--percentage-value': currentUserProcess }">
                   <div class="white-bars-container">
                     <div class="white-bar" />
                     <div class="white-bar" />
@@ -100,15 +111,13 @@ export default {
                     <div class="white-bar" />
                   </div>
                 </div>
-                <div class="ml-[-15px] flex justify-end">
-                  <image src="@src/assets/images/plan.png" alt="" class="h-6 w-6" />
-                  <!-- <image class="bg-fill h-10 w-6 bg-[url(./src/assets/images/plan.png)]" /> -->
-                  <!-- <i class="i-hugeicons:van ml-[-10px] h-9 w-5" /> -->
+                <div class="ml-[-13px] flex justify-end">
+                  <image src="@src/assets/images/plan.png" alt="" class="h-5 w-5" />
                 </div>
               </div>
             </div>
             <div class="w-1/3 center">
-              <label class="typography-sm-[#999999]-normal-4">40%</label>
+              <label class="typography-sm-[#999999]-normal-4">{{ currentUserProcess }}</label>
             </div>
           </div>
         </div>
@@ -119,7 +128,7 @@ export default {
   </div>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .loader {
   display: flex;
   align-items: center;
@@ -167,12 +176,12 @@ export default {
   justify-content: center;
   flex-direction: column;
   --height: 15px;
-  width: 10%;
+  width: 0%;
   height: var(--height);
   overflow: hidden;
   background: rgb(222, 74, 15);
   background: linear-gradient(0deg,
-      rgba(222, 74, 15, 1) 0%,
+      rgba(230, 168, 74, 1) 0%,
       rgba(249, 199, 79, 1) 100%);
   border-radius: calc(var(--height) / 2);
   animation: loading 2s ease-out forwards;
@@ -190,7 +199,7 @@ export default {
   background: linear-gradient(-45deg,
       rgba(255, 255, 255, 1) 0%,
       rgba(255, 255, 255, 0) 70%);
-  width: 10px;
+  width: 5px;
   height: 45px;
   opacity: 0.3;
   rotate: 45deg;
@@ -201,7 +210,7 @@ export default {
     width: 0;
   }
   100% {
-    width: 40%;
+    width: var(--percentage-value);
   }
 }
 

@@ -6,6 +6,7 @@
 interface NavigateToOptions {
   url: "/pages/index" |
        "/pages/container" |
+       "/pages/duration" |
        "/pages/more" |
        "/pages/question" |
        "/pages/splash";

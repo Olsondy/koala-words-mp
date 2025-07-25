@@ -29,7 +29,6 @@ const useStore = defineStore('koala', () => {
   // ui refs
   const activeSidebarComponent = ref('dashboard')
   const toastInstance: Ref<ToastInstance> = ref({ type: 'show', msg: '', msgCode: 0 })
-  const hasBackground = ref(false)
   // 语种库
   const languageList = ref<ActionSheetDict []>([
     {
@@ -69,7 +68,6 @@ const useStore = defineStore('koala', () => {
     toastInstance,
     languageList,
     refreshUserInfo,
-    hasBackground,
   }
 })
 

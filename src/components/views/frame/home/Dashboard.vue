@@ -28,8 +28,11 @@ export default {
 
 <template>
   <div class="mx-2 h-full">
-    <wd-action-sheet v-model="showRateInfo" title="说明">
-      <div class="px-5 py-2">
+    <wd-popup v-model="showRateInfo" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable>
+      <div class="m-4">
+        <label for="说明" class="typography-default-lg-normal-900-0">说明</label>
+      </div>
+      <div class="p-5">
         <div class="flex flex-col typography-sm-gray-700-extrabold-4">
           <div class="mb-3">
             <span>根据TPO和历年托福考试(含听力/阅读/词汇真题)中该词出现的频率，以颜色区分如下:</span>
@@ -64,7 +67,7 @@ export default {
           </div>
         </div>
       </div>
-    </wd-action-sheet>
+    </wd-popup>
     <div class="h-[75vh] flex flex-col rounded-lg app-bg-color p-3">
       <div class="h-[5%] center flex flex-row">
         <div class="basis-1/3">
