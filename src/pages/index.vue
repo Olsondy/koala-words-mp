@@ -58,8 +58,7 @@ const onSetTranslate = (swiper: { slides: string | any[] }, translate: any) => {
     const scale = 1 - absProgress * scaleStep
     const zIndex = zIndexMax - Math.abs(Math.round(slideProgress))
     // 最终赋值给swiper-item的样式
-    const slideTransform = `translateX(${translate}) scale(${scale})`
-    slideEl.style.transform = slideTransform
+    slideEl.style.transform = `translateX(${translate}) scale(${scale})`
     slideEl.style.zIndex = zIndex
     if (absProgress > 3) {
       slideEl.style.opacity = 0
@@ -94,7 +93,7 @@ export default {
 </script>
 
 <template>
-  <div class="h-full w-full bg-[url('./src/assets/images/index_bg.png')] bg-cover">
+  <div class="h-full w-full bg-cover" style="background-image: url('src/assets/images/index_bg.png')">
     <div class="h-full center flex-col glass-panel">
       <div class="h-[15%] flex flex-col items-center justify-end">
         <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
@@ -109,13 +108,7 @@ export default {
             <div class="h-full w-full flex items-start justify-center">
               <!-- book container -->
               <div class="h-[90%] w-[280px] flex flex-col items-center justify-start rounded-2xl bg-white pt-15">
-                <!-- {{ item.text }} -->
-                <div
-                  class="h-[55%] w-[60%] center flex-col rounded-lg bg-[url('./src/assets/images/IELTS.png')] bg-cover"
-                >
-                  <!-- <label class="mb-5">{{ item.book }}</label>
-                  <label>{{ item.bookName }}</label> -->
-                </div>
+                <div style="background-image: url('src/assets/images/IELTS.png')" class="h-[55%] w-[60%] center flex-col rounded-lg bg-cover"/>
                 <div class="h-[20%] center">
                   <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
                 </div>

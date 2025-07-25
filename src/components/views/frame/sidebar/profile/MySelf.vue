@@ -40,14 +40,15 @@ export default {
       <!-- avatar -->
       <div class="center basis-1/3">
         <div
-          class="border-gary h-20 w-20 border rounded-full border-solid bg-[url(./src/assets/images/avatar_default.jpg)] bg-cover"
+          style="background-image: url('src/assets/images/avatar_default.jpg')"
+          class="border-gary h-20 w-20 border rounded-full border-solid bg-cover"
         />
       </div>
       <div class="flex basis-2/3 flex-col items-start justify-center">
         <label class="mb-5 typography-xl-[#dcdcdc]-extrabold-4">未登录</label>
         <div class="center flex-row">
           <div class="basis-1/3">
-            <div class="h-4.5 w-6 bg-[url(./src/assets/images/vip1.png)] bg-cover" />
+            <div class="h-4.5 w-6 bg-cover" style="background-image: url('src/assets/images/vip1.png')" />
           </div>
           <div class="ml-2 basis-2/3">
             <label class="typography-xs-[#dcdcdc]-extralight-4">651651615</label>
@@ -61,7 +62,7 @@ export default {
     <div class="h-[85%] w-full flex flex-col app-bg-color" p="x-3 y-4">
       <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
         <div class="center basis-1/4 p-3">
-          <div class="h-13 w-14 bg-[url(./src/assets/images/vip0.png)] bg-cover" />
+          <div style="background-image: url('src/assets/images/vip0.png')" class="h-13 w-14 bg-cover" />
         </div>
         <div class="w-full flex flex-col items-start justify-center">
           <div class="w-full flex flex-row">
@@ -83,7 +84,6 @@ export default {
       <div class="mb-3 h-1/6 flex flex-row rounded-lg bg-white" @click="switchBook">
         <div class="center basis-1/4 p-3">
           <image src="@src/assets/images/TOEFL.png" alt="" class="h-16 w-12 rounded-md" />
-          <!-- <div class="h-16 w-12 bg-[url(./src/assets/images/TOEFL.png)] bg-cover" /> -->
         </div>
         <div class="w-full flex flex-col items-start justify-center">
           <div class="w-full flex flex-row">

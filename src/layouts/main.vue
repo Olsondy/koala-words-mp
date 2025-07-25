@@ -17,8 +17,8 @@ const settingBackground = computed(() => {
   >
     <div
       class="h-full dark:app-theme-color"
-      :class="[settingBackground ? 'bg-white bg-none' : 'bg-[url(./src/assets/images/index_bg.png)] bg-cover'] "
-      :style="[settingBackground ? '' : `background-position: top -30px right 0px;`]"
+      :class="[settingBackground ? 'bg-white bg-none' : 'bg-cover'] "
+      :style="[settingBackground ? '' : `background-image: url('src/assets/images/index_bg.png');background-position: top -30px right 0px;`]"
     >
       <slot />
     </div>
