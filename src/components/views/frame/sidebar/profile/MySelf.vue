@@ -36,13 +36,13 @@ export default {
 <template>
   <wd-message-box />
   <wd-toast />
-  <div class="h-full">
-    <div class="h-[15%] flex flex-row">
+  <div class="h-100vh">
+    <div class="h-[12%] flex flex-row">
       <!-- avatar -->
       <div class="center basis-1/3">
         <div
           :style="`background-image: url('${avatarUrl}')`"
-          class="border-gary h-20 w-20 border rounded-full border-solid bg-cover"
+          class="h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover"
         />
       </div>
       <div class="flex basis-2/3 flex-col items-start justify-center">
@@ -62,7 +62,7 @@ export default {
         <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#dcdcdc]" />
       </div>
     </div>
-    <div class="h-[85%] w-full flex flex-col app-bg-color" p="x-3 y-4">
+    <div class="h-[85%] flex flex-col app-bg-color" p="x-3 y-4">
       <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
         <div class="center basis-1/4 p-3">
           <div class="h-13 w-14">
