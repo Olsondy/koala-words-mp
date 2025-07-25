@@ -14,12 +14,12 @@ onMounted(() => {
 })
 
 const switchBook = () => {
-  uni.reLaunch({
+  uni.navigateTo({
     url: '/pages/index', // 主页路径
   })
 }
 const toUseDuration = () => {
-  uni.reLaunch({
+  uni.navigateTo({
     url: '/pages/duration', // 主页路径
   })
   store.activeSidebarComponent = ''
@@ -62,7 +62,7 @@ export default {
         <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#dcdcdc]" />
       </div>
     </div>
-    <div class="h-[85%] flex flex-col app-bg-color" p="x-3 y-4">
+    <div class="h-[88%] flex flex-col app-bg-color" p="x-3 y-4">
       <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
         <div class="center basis-1/4 p-3">
           <div class="h-13 w-14">

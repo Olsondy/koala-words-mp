@@ -4,20 +4,19 @@ const videoUrl = ref('https://koala-bucket-2025724-1309211134.cos.ap-shanghai.my
 const videoPlayer = ref()
 const videoReady = ref(false)
 const onVideoLoaded = () => {
-  console.log(9999999999999)
   setTimeout(() => {
     videoReady.value = true
   }, 3000)
 }
 const onVideoEnded = () => {
-  uni.reLaunch({
+  uni.navigateTo({
     url: '/pages/index', // 主页路径
   })
 }
 const onErrorVideo = () => {
   // 没有视频也要跳转
   setTimeout(() => {
-    uni.reLaunch({
+    uni.navigateTo({
       url: '/pages/index', // 主页路径
     })
   }, 2000)

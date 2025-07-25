@@ -35,7 +35,7 @@ onLaunch(() => {
   }
   else {
     // 非首次启动，直接跳转到主页
-    uni.reLaunch({
+    uni.navigateTo({
       url: '/pages/index', // 主页路径
     })
   }

@@ -27,7 +27,7 @@ export default {
 </script>
 
 <template>
-  <div class="mx-2 h-full">
+  <div class="h-full" m="x-2 t-4">
     <wd-popup v-model="showRateInfo" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable>
       <div class="m-4">
         <label for="说明" class="typography-default-lg-normal-900-0">说明</label>
