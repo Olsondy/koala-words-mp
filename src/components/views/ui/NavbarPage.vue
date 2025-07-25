@@ -43,7 +43,7 @@ export default {
 </script>
 
 <template>
-  <div class="xs:block md:hidden">
+  <div class="xs:block">
     <wd-navbar
       v-if="props.hasNavbar" :left-arrow="hasLeftArrow" :left-disabled="leftDisabled"
       :title="props.navbarTitle" :custom-class="isDark ? `bg-color-dark` : `bg-color-white`"

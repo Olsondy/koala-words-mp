@@ -47,7 +47,7 @@ export default {
 .border-animate {
   position: relative;
   border: 2px solid black;
-  border-radius: 10px;
+  border-radius: 999px;
   cursor: pointer;
   &::before,
   &::after {
@@ -60,7 +60,7 @@ export default {
     border: 1px solid black;
     transition: all .5s;
     animation: clippath 3s infinite linear;
-    border-radius: 10px;
+    border-radius: 999px;
   }
 
   &::after {

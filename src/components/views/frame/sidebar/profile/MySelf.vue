@@ -3,12 +3,15 @@ import { useI18n } from 'vue-i18n'
 import useStore from '@src/stores'
 import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
 
-const { t } = useI18n()
-const store = useStore()
-const message = useMessage()
-const toast = useToast()
-
-
+// const { t } = useI18n()
+// const store = useStore()
+// const message = useMessage()
+// const toast = useToast()
+const switchBook = () => {
+  uni.reLaunch({
+    url: '/pages/index', // 主页路径
+  })
+}
 </script>
 
 <!-- 允许样式穿透 -->
@@ -21,10 +24,196 @@ export default {
 <template>
   <wd-message-box />
   <wd-toast />
+  <div class="h-full">
+    <div class="h-[15%] flex flex-row">
+      <!-- avatar -->
+      <div class="center basis-1/3">
+        <div
+          class="border-gary h-20 w-20 border rounded-full border-solid bg-[url(./src/assets/images/avatar_default.jpg)] bg-cover"
+        />
+      </div>
+      <div class="flex basis-2/3 flex-col items-start justify-center">
+        <label class="mb-5 typography-xl-[#dcdcdc]-extrabold-4">未登录</label>
+        <div class="center flex-row">
+          <div class="basis-1/3">
+            <div class="h-4.5 w-6 bg-[url(./src/assets/images/vip1.png)] bg-cover" />
+          </div>
+          <div class="ml-2 basis-2/3">
+            <label class="typography-xs-[#dcdcdc]-extralight-4">651651615</label>
+          </div>
+        </div>
+      </div>
+      <div class="center basis-1/6">
+        <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#dcdcdc]" />
+      </div>
+    </div>
+    <div class="h-[85%] w-full flex flex-col app-bg-color" p="x-3 y-4">
+      <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white">
+        <div class="center basis-1/4 p-3">
+          <div class="h-13 w-14 bg-[url(./src/assets/images/vip0.png)] bg-cover" />
+        </div>
+        <div class="w-full flex flex-col items-start justify-center">
+          <div class="w-full flex flex-row">
+            <div class="w-2/3 typography-lg-gray-900-extrabold-4">
+              可使用时长7天
+            </div>
+            <div class="mr-3 w-1/3 center">
+              <label class="typography-sm-[#999999]-normal-4">获取时长</label>
+              <i class="i-hugeicons:arrow-right-01 w-5" />
+            </div>
+          </div>
+          <div class="mt-4 w-full flex flex-row">
+            <div class="w-1/2 typography-sm-[#999999]-normal-4">
+              邀请好友 获免费时长
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3 h-1/6 flex flex-row rounded-lg bg-white" @click="switchBook">
+        <div class="center basis-1/4 p-3">
+          <image src="@src/assets/images/TOEFL.png" alt="" class="h-16 w-12 rounded-md" />
+          <!-- <div class="h-16 w-12 bg-[url(./src/assets/images/TOEFL.png)] bg-cover" /> -->
+        </div>
+        <div class="w-full flex flex-col items-start justify-center">
+          <div class="w-full flex flex-row">
+            <div class="w-2/3 typography-lg-gray-900-extrabold-4">
+              <label class="from-yellow-300 to-amber-500 bg-gradient-to-b bg-clip-text text-transparent">
+                V1 崭露头角
+              </label>
+            </div>
+            <div class="mr-3 w-1/3 center">
+              <label class="typography-sm-[#999999]-normal-4">更换词本</label>
+              <i class="i-hugeicons:arrow-right-01 w-5" />
+            </div>
+          </div>
+          <div class="mt-5 w-full flex flex-row">
+            <div class="loader w-2/3">
+              <div class="loading-bar-background">
+                <div class="loading-bar">
+                  <div class="white-bars-container">
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                    <div class="white-bar" />
+                  </div>
+                </div>
+                <div class="ml-[-15px] flex justify-end">
+                  <image src="@src/assets/images/plan.png" alt="" class="h-6 w-6" />
+                  <!-- <image class="bg-fill h-10 w-6 bg-[url(./src/assets/images/plan.png)]" /> -->
+                  <!-- <i class="i-hugeicons:van ml-[-10px] h-9 w-5" /> -->
+                </div>
+              </div>
+            </div>
+            <div class="w-1/3 center">
+              <label class="typography-sm-[#999999]-normal-4">40%</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mb-3 h-1/8 rounded-lg bg-white" />
+      <div class="h-1/5 rounded-lg bg-white" />
+    </div>
+  </div>
 </template>
 
 <style scoped>
-:deep(.wd-cell-group), :deep(.wd-cell-group__body), :deep(.wd-cell) {
-  background: none !important;
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.loading-text {
+  color: white;
+  font-size: 14pt;
+  font-weight: 600;
+  margin-left: 10px;
+}
+.dot {
+  margin-left: 3px;
+  animation: blink 1.5s infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.loading-bar-background {
+  --height: 15px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  /* padding: 5px; */
+  width: 100%;
+  height: var(--height);
+  background-color: #efefef
+    /*change this*/
+  ;
+  /* box-shadow: #0c0c0c -2px 2px 4px 0px inset; */
+  border-radius: calc(var(--height) / 2);
+}
+
+.loading-bar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  --height: 15px;
+  width: 10%;
+  height: var(--height);
+  overflow: hidden;
+  background: rgb(222, 74, 15);
+  background: linear-gradient(0deg,
+      rgba(222, 74, 15, 1) 0%,
+      rgba(249, 199, 79, 1) 100%);
+  border-radius: calc(var(--height) / 2);
+  animation: loading 2s ease-out forwards;
+}
+
+.white-bars-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.white-bar {
+  background: rgb(255, 255, 255);
+  background: linear-gradient(-45deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0) 70%);
+  width: 10px;
+  height: 45px;
+  opacity: 0.3;
+  rotate: 45deg;
+}
+
+@keyframes loading {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 40%;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 </style>

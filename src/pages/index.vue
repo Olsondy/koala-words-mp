@@ -2,7 +2,6 @@
 import ZSwiper from '@zebra-ui/swiper/components/z-swiper/z-swiper.vue'
 import ZSwiperItem from '@zebra-ui/swiper/components/z-swiper-item/z-swiper-item.vue'
 import { Pagination } from '@zebra-ui/swiper/modules'
-
 import useStore from '@src/stores'
 
 const store = useStore()
@@ -78,12 +77,13 @@ const onSetTransition = (swiper: { slides: any[] }, duration: any) => {
   })
 }
 
-const toWord = () => {
+const toContainer = () => {
   uni.reLaunch({
     url: '/pages/container', // 主页路径
   })
   // 跳转到我的菜单下
   store.activeSidebarComponent = 'my'
+  store.hasBackground = true
 }
 </script>
 
@@ -99,7 +99,7 @@ export default {
     <div class="h-full center flex-col glass-panel">
       <div class="h-[15%] flex flex-col items-center justify-end">
         <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
-        <label class="typography-sm-[#dcdcdc]-normal-5 mb-5">随时可更换词汇</label>
+        <label class="mb-5 typography-sm-[#dcdcdc]-normal-5">随时可更换词汇</label>
       </div>
       <div class="h-[70%]">
         <ZSwiper
@@ -121,7 +121,7 @@ export default {
                   <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
                 </div>
                 <div class="w-[60%]">
-                  <koala-btn animate-class="border-animate" label="开始学习" sizes="large" @click="toWord" />
+                  <koala-btn animate-class="border-animate" label="开始学习" sizes="large" @click="toContainer" />
                 </div>
               </div>
             </div>
@@ -133,5 +133,7 @@ export default {
 </template>
 
 <style lang="scss" scoped>
-
+ :deep(.swiper-pagination-bullet-active) {
+  background-color: #ffffff;
+ }
 </style>

@@ -1,5 +1,8 @@
+<script setup lang="ts">
+</script>
+
 <template>
-  <Entry />
+  <Entry class="entry-class"/>
 </template>
 
 <route lang="yaml">
