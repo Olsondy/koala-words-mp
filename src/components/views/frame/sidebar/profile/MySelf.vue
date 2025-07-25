@@ -7,6 +7,7 @@ import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
 const store = useStore()
 // const message = useMessage()
 // const toast = useToast()
+const avatarUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/avatar.webp?sign=b893de6de7f536abce4c62cec543b297&t=1753461345')
 const currentUserProcess = ref('0%')
 onMounted(() => {
   currentUserProcess.value = '80%'
@@ -40,7 +41,7 @@ export default {
       <!-- avatar -->
       <div class="center basis-1/3">
         <div
-          style="background-image: url('src/assets/images/avatar_default.jpg')"
+          :style="`background-image: url('${avatarUrl}')`"
           class="border-gary h-20 w-20 border rounded-full border-solid bg-cover"
         />
       </div>
@@ -48,7 +49,9 @@ export default {
         <label class="mb-5 typography-xl-[#dcdcdc]-extrabold-4">未登录</label>
         <div class="center flex-row">
           <div class="basis-1/3">
-            <div class="h-4.5 w-6 bg-cover" style="background-image: url('src/assets/images/vip1.png')" />
+            <div class="h-4.5 w-6">
+              <image src="@src/assets/images/vip1.png" alt="" class="mt-[2px] h-4.5 w-6" />
+            </div>
           </div>
           <div class="ml-2 basis-2/3">
             <label class="typography-xs-[#dcdcdc]-extralight-4">651651615</label>
@@ -62,7 +65,9 @@ export default {
     <div class="h-[85%] w-full flex flex-col app-bg-color" p="x-3 y-4">
       <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
         <div class="center basis-1/4 p-3">
-          <div style="background-image: url('src/assets/images/vip0.png')" class="h-13 w-14 bg-cover" />
+          <div class="h-13 w-14">
+            <image src="@src/assets/images/vip0.png" alt="" class="h-13 w-14" />
+          </div>
         </div>
         <div class="w-full flex flex-col items-start justify-center">
           <div class="w-full flex flex-row">
@@ -111,9 +116,9 @@ export default {
                     <div class="white-bar" />
                   </div>
                 </div>
-                <div class="ml-[-13px] flex justify-end">
+                <!-- <div class="ml-[-3px] flex justify-end">
                   <image src="@src/assets/images/plan.png" alt="" class="h-5 w-5" />
-                </div>
+                </div> -->
               </div>
             </div>
             <div class="w-1/3 center">

@@ -5,7 +5,7 @@ import { Pagination } from '@zebra-ui/swiper/modules'
 import useStore from '@src/stores'
 
 const store = useStore()
-
+const bgUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/index_bg.webp?sign=b0cf819adee7b4f25c8d486e96980da7&t=1753460614')
 // update localStorage with state changes
 store.$subscribe((_mutation, state) => {
   uni.setStorageSync('koala', JSON.stringify(state))
@@ -93,22 +93,21 @@ export default {
 </script>
 
 <template>
-  <div class="h-full w-full bg-cover" style="background-image: url('src/assets/images/index_bg.png')">
+  <div class="h-100vh w-full bg-cover" :style="`background-image: url('${bgUrl}')`">
     <div class="h-full center flex-col glass-panel">
       <div class="h-[15%] flex flex-col items-center justify-end">
         <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
         <label class="mb-5 typography-sm-[#dcdcdc]-normal-5">随时可更换词汇</label>
       </div>
       <div class="h-[70%]">
-        <ZSwiper
-          :modules="modules" slides-per-view="auto" grab-cursor centered-slides pagination watch-slides-progress
-          :custom-style="{ height: '550px' }" @set-translate="onSetTranslate" @set-transition="onSetTransition"
-        >
+        <ZSwiper :custom-style="{ height: '550px' }" :modules="modules" grab-cursor pagination slides-per-view="auto">
           <ZSwiperItem v-for="item in list" :key="item.id">
-            <div class="h-full w-full flex items-start justify-center">
+            <div class="h-[550px] w-full flex items-start justify-center">
               <!-- book container -->
-              <div class="h-[90%] w-[280px] flex flex-col items-center justify-start rounded-2xl bg-white pt-15">
-                <div style="background-image: url('src/assets/images/IELTS.png')" class="h-[55%] w-[60%] center flex-col rounded-lg bg-cover"/>
+              <div class="h-[80%] w-[280px] flex flex-col items-center justify-start rounded-2xl bg-white pt-15">
+                <div class="h-[55%] w-[60%] center flex-col bg-cover">
+                  <image src="@src/assets/images/IELTS.png" alt="" class="h-[200px] w-[150px] rounded-lg" />
+                </div>
                 <div class="h-[20%] center">
                   <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
                 </div>
@@ -125,7 +124,7 @@ export default {
 </template>
 
 <style lang="scss" scoped>
- :deep(.swiper-pagination-bullet-active) {
+:deep(.swiper-pagination-bullet-active) {
   background-color: #ffffff;
- }
+}
 </style>
