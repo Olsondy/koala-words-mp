@@ -55,9 +55,9 @@
   },
   "quickapp": {},
   "mp-weixin": {
+    "appid":"wx345ec15dd56c0c1b",
     "lazyCodeLoading": "requiredComponents",
     "darkmode": true,
-    "appid": "",
     "setting": {
       "urlCheck": false,
       "minified": true,

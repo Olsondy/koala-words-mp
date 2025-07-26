@@ -11,7 +11,7 @@ const store = useStore()
 const avatarUrl = ref('')
 // 设置头像图片
 const avatarStyle = computed(() => ({
-  '--avatar-image': avatarUrl.value ? `url('${avatarUrl.value}')` : null,
+  'background-image': avatarUrl.value ? `url('${avatarUrl.value}') !important` : null,
 }))
 
 const currentUserProcess = ref('0%')
@@ -143,7 +143,7 @@ export default {
 
 <style scoped lang="scss">
 .avatar {
-  background-image: var(--avatar-image, var(--avatar-default-image));
+  background-image: $avatar-default-image;
 }
 .loader {
   display: flex;
