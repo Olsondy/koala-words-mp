@@ -43,9 +43,7 @@
     "navigationStyle": "custom",
     "disableScroll": true,
     "app-plus": {
-      "titleNView": false,
-      "animationType": "slide-in-bottom",
-      "animationDuration": 200
+      "titleNView": false
     }
   },
   "subPackages": []

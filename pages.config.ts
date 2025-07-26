@@ -12,9 +12,7 @@ export default defineUniPages({
     'navigationStyle': 'custom',
     'disableScroll': true,
     'app-plus': {
-      titleNView: false, // 移除 H5、APP 顶部导航
-      animationType: 'slide-in-bottom',
-      animationDuration: 200,
+      'titleNView': false, // 移除 H5、APP 顶部导航
     },
   },
 })

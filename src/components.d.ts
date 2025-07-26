@@ -12,6 +12,7 @@ declare module 'vue' {
     Entry: typeof import('./components/views/frame/Entry.vue')['default']
     FavoriteList: typeof import('./components/views/frame/sidebar/favorite/FavoriteList.vue')['default']
     Header: typeof import('./components/views/frame/sidebar/Header.vue')['default']
+    Invite: typeof import('./components/views/frame/sidebar/profile/Invite.vue')['default']
     KoalaBtn: typeof import('./components/views/ui/KoalaBtn.vue')['default']
     LoadingList: typeof import('./components/views/states/loading-states/LoadingList.vue')['default']
     MySelf: typeof import('./components/views/frame/sidebar/profile/MySelf.vue')['default']

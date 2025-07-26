@@ -25,11 +25,8 @@ const switchBook = () => {
   })
 }
 const toUseDuration = () => {
-  uni.navigateTo({
-    url: '/pages/duration', // 获取时长
-    animationType: 'slide-in-bottom',
-    animationDuration: 200,
-  })
+  router.push('/pages/duration')
+  // 离开页面. 重置容器默认组件
   store.activeSidebarComponent = ''
 }
 </script>
@@ -43,7 +40,7 @@ export default {
 
 <template>
   <div class="h-full">
-    <div class="h-[12%] flex flex-row">
+    <div class="h-[12%] flex flex-row py-2">
       <!-- avatar -->
       <div class="center basis-1/3">
         <div

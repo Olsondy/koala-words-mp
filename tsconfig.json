@@ -38,7 +38,7 @@
     "src/**/*.tsx",
     "src/**/*.vue",
     "./auto-imports.d.ts"
-, "src/pages/appearance.vue"  ],
+  ],
   "exclude": [
     "dist",
     "node_modules"

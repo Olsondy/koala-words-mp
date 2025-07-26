@@ -5,7 +5,7 @@ import { Pagination } from '@zebra-ui/swiper/modules'
 import useStore from '@src/stores'
 
 const store = useStore()
-const bgUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/index_bg.webp?sign=b0cf819adee7b4f25c8d486e96980da7&t=1753460614')
+const bgUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/index_bg_new.webp?sign=4bb8751f9c6714ca9addba1f9bae94d9&t=1753503237')
 // update localStorage with state changes
 store.$subscribe((_mutation, state) => {
   uni.setStorageSync('koala', JSON.stringify(state))
@@ -129,13 +129,5 @@ export default {
 <style lang="scss" scoped>
 :deep(.swiper-pagination-bullet-active) {
   background-color: #ffffff;
-}
-.swiper-item {
-  width: 100%;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
 }
 </style>

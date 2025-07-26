@@ -10,7 +10,7 @@ export default uni(
     yaml: false,
     ignores: [
       './src/manifest.json',
-      './node_modules,
+      './node_modules',
       './dist',
     ],
   },

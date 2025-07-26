@@ -16,6 +16,7 @@ const navBarHeight = ref(40) // navbar的高度，单位px
 const navBarTop = ref(30) // 内边距高度，单位px
 const statusBarHeight = ref(50)
 const menuBarWidth = ref(0)
+
 onMounted(() => {
   // #ifdef MP-WEIXIN
   statusBarHeight.value = uni.getWindowInfo().statusBarHeight ?? 0
@@ -43,7 +44,7 @@ export default {
 </script>
 
 <template>
-  <div class="xs:block">
+  <div class="xs:block h-100vh">
     <wd-navbar
       v-if="props.hasNavbar" :left-arrow="hasLeftArrow" :left-disabled="leftDisabled"
       :title="props.navbarTitle" :custom-class="isDark ? `bg-color-dark` : `bg-color-white`"
@@ -51,8 +52,8 @@ export default {
       @click-left="props.leftClick"
     />
     <!-- container -->
-    <div class="overflow-y-auto" :style="`height: ${windowHeight - navBarHeight - statusBarHeight}px`">
-      <slot/>
+    <div :style="`height: ${windowHeight - navBarHeight - statusBarHeight}px`">
+      <slot :height="`${windowHeight - navBarHeight - statusBarHeight}`"/>
     </div>
   </div>
 </template>

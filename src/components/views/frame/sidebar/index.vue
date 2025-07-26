@@ -25,9 +25,9 @@ const activeSidebarName = computed((): any => {
 </script>
 
 <template>
-  <aside class="flex flex-col overflow-visible transition-all duration-500 md:w-full xs:w-full md:p-0">
+  <div class="flex flex-col">
     <Dashboard v-if="store.activeSidebarComponent === 'dashboard'" :style="{ height: props.height }" />
     <FavoriteList v-if="store.activeSidebarComponent === 'favorite'" :style="{ height: props.height }" />
     <MySelf v-if="store.activeSidebarComponent === 'my'" :style="{ height: props.height }" />
-  </aside>
+  </div>
 </template>

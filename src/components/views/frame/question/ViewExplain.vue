@@ -8,7 +8,7 @@ const instance = getCurrentInstance()
 onMounted(() => {
   const explainHeader = uni.createSelectorQuery().in(instance).select('.explain-header')
   explainHeader.boundingClientRect((data: any) => {
-    console.log('================== header data', data)
+    // console.log('================== header data', data)
     if (data?.height) {
       explainHeaderHeight.value = data.height
     }

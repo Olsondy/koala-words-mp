@@ -51,5 +51,19 @@
    * @see https://github.com/tailwindlabs/tailwindcss/discussions/5258#discussioncomment-1979394
    */
   "scss.lint.unknownAtRules": "ignore",
-  "emmet.triggerExpansionOnTab": true
+  /**
+   * tab 快捷创建标签
+   */
+  "emmet.triggerExpansionOnTab": true,
+  /**
+   * 自动导入源文件定位
+   */
+  "editor.gotoLocation.multipleDefinitions": "goto",
+  "i18n-ally.localesPaths": [
+    "src/locale",
+    "src/uni_modules/wot-design-uni/locale",
+    "src/uni_modules/wot-design-uni/locale/lang"
+  ],
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "i18n-ally.sourceLanguage": "en"
 }

@@ -3,10 +3,11 @@ const instance = getCurrentInstance()
 const sidebarHeight = ref()
 const windowHeight = ref(uni.getWindowInfo().windowHeight)
 onMounted(() => {
-  // #ifdef MP-WEIXIN
-  const explainHeader = uni.createSelectorQuery().in(instance).select('.navigation')
-  explainHeader.boundingClientRect((data: any) => {
-    console.log('================== header data', data)
+  // #ifdef MP-WEIXIN 
+  // 只有微信小程序需要获取, 因为渲染时子组件会多一层view组件
+  const navigation = uni.createSelectorQuery().in(instance).select('.navigation')
+  navigation.boundingClientRect((data: any) => {
+    // console.log('================== header data', data)
     if (data?.height) {
       sidebarHeight.value = windowHeight.value - data.height - data.top
     }
@@ -23,7 +24,7 @@ onMounted(() => {
     <!-- sidebar -->
     <Sidebar
       :height="`${sidebarHeight}px`"
-      class="scrollbar-hidden md:grow-0 xs:grow-1 md:overflow-visible xs:overflow-y-scroll"
+      class="md:grow-0 xs:grow-1"
     />
   </div>
 </template>
