@@ -99,6 +99,23 @@ export default defineConfig({
    * @see https://github.com/unocss/unocss#shortcuts
    */
   shortcuts: [
+    [/^flex-?(col)?-(start|end|center|baseline|stretch)-?(start|end|center|between|around|evenly|left|right)?$/, ([, col, items, justify]) => {
+      const cls = ['flex']
+      if (col === 'col') {
+        cls.push('flex-col')
+      }
+      if (items === 'center' && !justify) {
+        cls.push('items-center')
+        cls.push('justify-center')
+      }
+      else {
+        cls.push(`items-${items}`)
+        if (justify) {
+          cls.push(`justify-${justify}`)
+        }
+      }
+      return cls.join(' ')
+    }],
     // <p> 统一设置样式快捷指令, 针对不同场景设置字体的大小 颜色 透明度 间距 行高
     [/^typography-default-(\d?[a-z]+)(?:-([a-z]+))?(?:-(\d+))?-(\d+)$/, ([, s, w, o, l]) =>
       `outline-none text-[#333333] text-${s} font-${w} opacity-${o} leading-${l} tracking-[0.16px]`],
