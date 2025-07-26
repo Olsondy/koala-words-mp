@@ -9,7 +9,8 @@ interface NavigateToOptions {
        "/pages/duration" |
        "/pages/more" |
        "/pages/question" |
-       "/pages/splash";
+       "/pages/splash" |
+       "/pages/webview";
 }
 interface RedirectToOptions extends NavigateToOptions {}
 

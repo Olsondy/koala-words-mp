@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import useStore from '@src/stores'
 
+const props = defineProps<{
+  height?: string
+}>()
 const { t } = useI18n()
 const store = useStore()
 
@@ -22,9 +25,9 @@ const activeSidebarName = computed((): any => {
 </script>
 
 <template>
-  <aside class="h-full flex flex-col overflow-visible transition-all duration-500 md:w-full xs:w-full md:p-0">
-    <Dashboard v-if="store.activeSidebarComponent === 'dashboard'" />
-    <FavoriteList v-if="store.activeSidebarComponent === 'favorite'" />
-    <MySelf v-if="store.activeSidebarComponent === 'my'"/>
+  <aside class="flex flex-col overflow-visible transition-all duration-500 md:w-full xs:w-full md:p-0">
+    <Dashboard v-if="store.activeSidebarComponent === 'dashboard'" :style="{ height: props.height }" />
+    <FavoriteList v-if="store.activeSidebarComponent === 'favorite'" :style="{ height: props.height }" />
+    <MySelf v-if="store.activeSidebarComponent === 'my'" :style="{ height: props.height }" />
   </aside>
 </template>

@@ -6,9 +6,16 @@ export default uni(
     vue: true,
     typescript: true,
     gitignore: true,
+    jsonc: false,
+    yaml: false,
+    ignores: [
+      './src/manifest.json',
+      './node_modules,
+      './dist',
+    ],
   },
   {
-    files: ['src/**/**'],
+    files: ['**/*.vue', '**/*.ts'],
     rules: {
       'style/semi': ['error', 'never'],
       'vue/multi-word-component-names': 'off',

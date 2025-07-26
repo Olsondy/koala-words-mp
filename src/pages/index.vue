@@ -77,7 +77,7 @@ const onSetTransition = (swiper: { slides: any[] }, duration: any) => {
 }
 
 const toContainer = () => {
-  uni.navigateTo({
+  uni.reLaunch({
     url: '/pages/container', // 主页路径
   })
   // 跳转到我的菜单下

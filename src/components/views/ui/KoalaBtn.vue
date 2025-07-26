@@ -37,9 +37,11 @@ export default {
 </script>
 
 <template>
-  <div class="w-full center rounded-full" :class="[colorClass, sizeClass, animateClass]" @click="emit('click')">
-    <span :class="fontSize">{{ label }}</span>
-    <slot />
+  <div class="w-full flex rounded-full" :class="[colorClass, sizeClass, animateClass]" @click="emit('click')">
+    <div class="inner w-full center">
+      <span :class="fontSize">{{ label }}</span>
+      <slot />
+    </div>
   </div>
 </template>
 
@@ -84,32 +86,36 @@ export default {
 }
 
 .white-shine-badge {
-  position: relative;
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 15%;
-    height: 100%;
-    transform: skewX(-20deg);
-    background: linear-gradient(90deg,
-        transparent,
-        rgba(255, 255, 255, 0.7),
-        transparent);
-    animation: whiteShine 2.5s infinite;
+  .inner {
+    position: relative;
+    inset: 0px;
+    padding: 1em;
+    overflow: hidden;
+    transition: inherit;
   }
 }
 
-@keyframes whiteShine {
-  0% {
-    left: 0%;
+.white-shine-badge {
+  .inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(-65deg, #0000 40%, #fff7 50%, #0000 70%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: thing 3s ease infinite;
   }
-  20% {
-    left: 100%; /* 这个20%控制流光何时到达右侧 */
+}
+
+@keyframes thing {
+  0% {
+    background-position: 130%;
+    opacity: 1;
   }
 
-  100% {
-    left: 200%;
+  to {
+    background-position: -166%;
+    opacity: 0;
   }
 }
 </style>

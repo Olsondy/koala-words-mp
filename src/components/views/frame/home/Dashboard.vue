@@ -27,7 +27,7 @@ export default {
 </script>
 
 <template>
-  <div class="h-full" m="x-2 t-4">
+  <div m="x-2 t-4">
     <wd-popup v-model="showRateInfo" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable>
       <div class="m-4">
         <label for="说明" class="typography-default-lg-normal-900-0">说明</label>
@@ -63,7 +63,7 @@ export default {
             </div>
           </div>
           <div class="flex items-center justify-center">
-            <koala-btn label="我知道了" @click="showRateInfo = false" />
+            <koala-btn label="我知道了" class="w-full" @click="showRateInfo = false" />
           </div>
         </div>
       </div>

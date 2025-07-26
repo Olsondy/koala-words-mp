@@ -1,4 +1,3 @@
-
 {
   "name": "koalaWords",
   "appid": "",
@@ -54,14 +53,15 @@
   "h5": {
     "darkmode": true
   },
-  /* 快应用特有相关 */
   "quickapp": {},
-  /* 小程序特有相关 */
   "mp-weixin": {
+    "lazyCodeLoading": "requiredComponents",
     "darkmode": true,
     "appid": "",
     "setting": {
-      "urlCheck": false
+      "urlCheck": false,
+      "minified": true,
+      "bigPackageSizeSupport": true
     },
     "usingComponents": true
   },

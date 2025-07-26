@@ -27,6 +27,10 @@
     {
       "path": "pages/splash",
       "type": "page"
+    },
+    {
+      "path": "pages/webview",
+      "type": "page"
     }
   ],
   "globalStyle": {
@@ -37,10 +41,11 @@
     "backgroundColorTop": "@bgColorTop",
     "backgroundColorBottom": "@bgColorBottom",
     "navigationStyle": "custom",
+    "disableScroll": true,
     "app-plus": {
       "titleNView": false,
-      "animationType": "slide-in-right",
-      "animationDuration": 300
+      "animationType": "slide-in-bottom",
+      "animationDuration": 200
     }
   },
   "subPackages": []

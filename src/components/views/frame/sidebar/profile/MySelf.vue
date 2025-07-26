@@ -7,20 +7,28 @@ import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
 const store = useStore()
 // const message = useMessage()
 // const toast = useToast()
-const avatarUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/avatar.webp?sign=b893de6de7f536abce4c62cec543b297&t=1753461345')
+// const avatarUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/avatar.webp?sign=b893de6de7f536abce4c62cec543b297&t=1753461345')
+const avatarUrl = ref('')
+// 设置头像图片
+const avatarStyle = computed(() => ({
+  '--avatar-image': avatarUrl.value ? `url('${avatarUrl.value}')` : null,
+}))
+
 const currentUserProcess = ref('0%')
 onMounted(() => {
   currentUserProcess.value = '80%'
 })
 
 const switchBook = () => {
-  uni.navigateTo({
+  uni.reLaunch({
     url: '/pages/index', // 主页路径
   })
 }
 const toUseDuration = () => {
   uni.navigateTo({
-    url: '/pages/duration', // 主页路径
+    url: '/pages/duration', // 获取时长
+    animationType: 'slide-in-bottom',
+    animationDuration: 200,
   })
   store.activeSidebarComponent = ''
 }
@@ -34,15 +42,13 @@ export default {
 </script>
 
 <template>
-  <wd-message-box />
-  <wd-toast />
-  <div class="h-100vh">
+  <div class="h-full">
     <div class="h-[12%] flex flex-row">
       <!-- avatar -->
       <div class="center basis-1/3">
         <div
-          :style="`background-image: url('${avatarUrl}')`"
-          class="h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover"
+          :style="avatarStyle"
+          class="avatar h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover"
         />
       </div>
       <div class="flex basis-2/3 flex-col items-start justify-center">
@@ -62,78 +68,83 @@ export default {
         <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#dcdcdc]" />
       </div>
     </div>
-    <div class="h-[88%] flex flex-col app-bg-color" p="x-3 y-4">
-      <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
-        <div class="center basis-1/4 p-3">
-          <div class="h-13 w-14">
-            <image src="@src/assets/images/vip0.png" alt="" class="h-13 w-14" />
-          </div>
-        </div>
-        <div class="w-full flex flex-col items-start justify-center">
-          <div class="w-full flex flex-row">
-            <div class="w-2/3 typography-lg-gray-900-extrabold-4">
-              可使用时长7天
-            </div>
-            <div class="mr-3 w-1/3 center">
-              <label class="typography-sm-[#999999]-normal-4">获取时长</label>
-              <i class="i-hugeicons:arrow-right-01 w-5" />
+    <div class="h-[88%] flex flex-col overflow-y-auto app-bg-color">
+      <div p="x-3 y-4" class="h-full">
+        <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
+          <div class="center basis-1/4 p-3">
+            <div class="h-13 w-14">
+              <image src="@src/assets/images/vip0.png" alt="" class="h-13 w-14" />
             </div>
           </div>
-          <div class="mt-4 w-full flex flex-row">
-            <div class="w-1/2 typography-sm-[#999999]-normal-4">
-              邀请好友 获免费时长
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="mb-3 h-1/6 flex flex-row rounded-lg bg-white" @click="switchBook">
-        <div class="center basis-1/4 p-3">
-          <image src="@src/assets/images/TOEFL.png" alt="" class="h-16 w-12 rounded-md" />
-        </div>
-        <div class="w-full flex flex-col items-start justify-center">
-          <div class="w-full flex flex-row">
-            <div class="w-2/3 typography-lg-gray-900-extrabold-4">
-              <label class="from-yellow-300 to-amber-500 bg-gradient-to-b bg-clip-text text-transparent">
-                V1 崭露头角
-              </label>
-            </div>
-            <div class="mr-3 w-1/3 center">
-              <label class="typography-sm-[#999999]-normal-4">更换词本</label>
-              <i class="i-hugeicons:arrow-right-01 w-5" />
-            </div>
-          </div>
-          <div class="mt-5 w-full flex flex-row">
-            <div class="loader w-2/3">
-              <div class="loading-bar-background">
-                <div class="loading-bar" :style="{ '--percentage-value': currentUserProcess }">
-                  <div class="white-bars-container">
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                    <div class="white-bar" />
-                  </div>
-                </div>
-                <!-- <div class="ml-[-3px] flex justify-end">
-                  <image src="@src/assets/images/plan.png" alt="" class="h-5 w-5" />
-                </div> -->
+          <div class="w-full flex flex-col items-start justify-center">
+            <div class="w-full flex flex-row">
+              <div class="w-2/3 typography-lg-gray-900-extrabold-4">
+                可使用时长7天
+              </div>
+              <div class="mr-3 w-1/3 center">
+                <label class="typography-sm-[#999999]-normal-4">获取时长</label>
+                <i class="i-hugeicons:arrow-right-01 w-5" />
               </div>
             </div>
-            <div class="w-1/3 center">
-              <label class="typography-sm-[#999999]-normal-4">{{ currentUserProcess }}</label>
+            <div class="mt-4 w-full flex flex-row">
+              <div class="w-1/2 typography-sm-[#999999]-normal-4">
+                邀请好友 获免费时长
+              </div>
             </div>
           </div>
         </div>
+        <div class="mb-3 h-1/6 flex flex-row rounded-lg bg-white" @click="switchBook">
+          <div class="center basis-1/4 p-3">
+            <image src="@src/assets/images/TOEFL.png" alt="" class="h-16 w-12 rounded-md" />
+          </div>
+          <div class="w-full flex flex-col items-start justify-center">
+            <div class="w-full flex flex-row">
+              <div class="w-2/3 typography-lg-gray-900-extrabold-4">
+                <label class="from-yellow-300 to-amber-500 bg-gradient-to-b bg-clip-text text-transparent">
+                  V1 崭露头角
+                </label>
+              </div>
+              <div class="mr-3 w-1/3 center">
+                <label class="typography-sm-[#999999]-normal-4">更换词本</label>
+                <i class="i-hugeicons:arrow-right-01 w-5" />
+              </div>
+            </div>
+            <div class="mt-5 w-full flex flex-row">
+              <div class="loader w-2/3">
+                <div class="loading-bar-background">
+                  <div class="loading-bar" :style="{ '--percentage-value': currentUserProcess }">
+                    <div class="white-bars-container">
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                      <div class="white-bar" />
+                    </div>
+                  </div>
+                  <!-- <div class="ml-[-3px] flex justify-end">
+                  <image src="@src/assets/images/plan.png" alt="" class="h-5 w-5" />
+                </div> -->
+                </div>
+              </div>
+              <div class="w-1/3 center">
+                <label class="typography-sm-[#999999]-normal-4">{{ currentUserProcess }}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mb-3 h-1/8 rounded-lg bg-white" />
+        <div class="h-1/5 rounded-lg bg-white" />
       </div>
-      <div class="mb-3 h-1/8 rounded-lg bg-white" />
-      <div class="h-1/5 rounded-lg bg-white" />
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
+.avatar {
+  background-image: var(--avatar-image, var(--avatar-default-image));
+}
 .loader {
   display: flex;
   align-items: center;

@@ -33,12 +33,6 @@ onLaunch(() => {
     // 存储首次启动标识
     uni.setStorageSync('firstLaunch', JSON.stringify('ok'))
   }
-  else {
-    // 非首次启动，直接跳转到主页
-    uni.navigateTo({
-      url: '/pages/index', // 主页路径
-    })
-  }
 })
 
 onShow(async () => {
@@ -79,6 +73,7 @@ onHide(() => {
 <style lang="scss">
 @import '@src/styles/base.css';
 @import '@src/styles/customer.scss';
+@import '@src/styles/avatar_bg.scss';
 // zebra swiper样式
 @import '@zebra-ui/swiper/index.scss';
 @import "@zebra-ui/swiper/modules/pagination/pagination.scss";
