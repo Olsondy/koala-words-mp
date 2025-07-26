@@ -73,7 +73,7 @@ export default {
         <div class="mb-3 h-1/7 flex flex-row rounded-lg bg-white" @click="toUseDuration">
           <div class="center basis-1/4 p-3">
             <div class="h-13 w-14">
-              <image src="@src/assets/images/vip0.png" alt="" class="h-13 w-14" />
+              <image src="@src/assets/images/vip0.png" alt="" class="h-12 w-13" />
             </div>
           </div>
           <div class="w-full flex flex-col items-start justify-center">
@@ -83,7 +83,7 @@ export default {
               </div>
               <div class="mr-3 w-1/3 center">
                 <label class="typography-sm-[#999999]-normal-4">获取时长</label>
-                <i class="i-hugeicons:arrow-right-01 w-5" />
+                <i class="i-hugeicons:arrow-right-01 w-5 app-text-color" />
               </div>
             </div>
             <div class="mt-4 w-full flex flex-row">
@@ -106,7 +106,7 @@ export default {
               </div>
               <div class="mr-3 w-1/3 center">
                 <label class="typography-sm-[#999999]-normal-4">更换词本</label>
-                <i class="i-hugeicons:arrow-right-01 w-5" />
+                <i class="i-hugeicons:arrow-right-01 w-5" dark:app-text-color />
               </div>
             </div>
             <div class="mt-5 w-full flex flex-row">
