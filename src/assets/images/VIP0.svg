@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64px" height="64px" viewBox="0 0 64 64" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>VIP0</title>
+    <defs>
+        <path d="M13.1036898,0 L41.3523649,0 C41.910561,3.45017472e-15 42.4433585,0.233275384 42.8219718,0.643439795 L53.6602727,12.3849325 C54.0235108,12.7784404 54.2137623,13.3011846 54.1884263,13.8361131 L53.9301624,19.2889416 C53.9083797,19.748849 53.7285832,20.1871565 53.421123,20.5298771 L29.9565988,46.6853746 C28.4813845,48.3297704 25.9524407,48.4669191 24.3080449,46.9917047 C24.2017497,46.8963457 24.1006374,46.7953629 24.0051421,46.6891901 L0.538131982,20.5983013 C0.192828438,20.2143889 0.009388099,19.7118035 0.0261996435,19.1957214 L0.203782653,13.7442653 C0.219421368,13.2641869 0.407315096,12.8057716 0.733115455,12.4528212 L11.6340829,0.643439795 C12.0126962,0.233275384 12.5454937,5.08504458e-17 13.1036898,0 Z" id="path-1"></path>
+        <filter x="-11.0%" y="-12.0%" width="122.0%" height="120.0%" filterUnits="objectBoundingBox" id="filter-3">
+            <feGaussianBlur stdDeviation="3.5" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="-5" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 1   0 0 0 0 0.868544077   0 0 0 0 0.678963415  0 0 0 0.752458479 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="50%" y1="-3.93020342%" x2="50%" y2="92.1174823%" id="linearGradient-4">
+            <stop stop-color="#E7A95A" offset="0%"></stop>
+            <stop stop-color="#FFDEB2" offset="27.6171658%"></stop>
+            <stop stop-color="#EBB976" offset="30.8036142%"></stop>
+            <stop stop-color="#FAE5C0" offset="100%"></stop>
+        </linearGradient>
+        <polygon id="path-5" points="13.2280273 -3.88578059e-15 41.2280273 -3.88578059e-15 44.2280273 13 26.9829942 53 10.2280273 13"></polygon>
+        <filter x="-29.4%" y="-15.1%" width="158.8%" height="137.7%" filterUnits="objectBoundingBox" id="filter-6">
+            <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="3" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.0588122815 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-7">
+            <stop stop-color="#F5C694" offset="0%"></stop>
+            <stop stop-color="#F4D7AA" offset="100%"></stop>
+        </linearGradient>
+        <polygon id="path-8" points="27.2280273 0 10.2280273 13 44.2280273 13"></polygon>
+        <filter x="-22.1%" y="-80.8%" width="144.1%" height="215.4%" filterUnits="objectBoundingBox" id="filter-9">
+            <feOffset dx="0" dy="-3" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.0502622378 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="81.5276264%" y1="100%" x2="24.706898%" y2="50%" id="linearGradient-10">
+            <stop stop-color="#FFF1D8" offset="0%"></stop>
+            <stop stop-color="#E5AB61" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="83.3503124%" y1="100%" x2="25.3510569%" y2="50%" id="linearGradient-11">
+            <stop stop-color="#FFF1D8" offset="0%"></stop>
+            <stop stop-color="#E7B06A" offset="100%"></stop>
+        </linearGradient>
+        <polygon id="path-12" points="22.1920273 13.888 27.2880273 26.74 32.4120273 13.888 38.3760273 13.888 29.4720273 35 25.1040273 35 16.2280273 13.888"></polygon>
+        <filter x="-2.3%" y="-2.4%" width="104.5%" height="109.5%" filterUnits="objectBoundingBox" id="filter-13">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feColorMatrix values="0 0 0 0 1   0 0 0 0 1   0 0 0 0 1  0 0 0 0.202250874 0" type="matrix" in="shadowOffsetOuter1"></feColorMatrix>
+        </filter>
+        <filter x="-2.3%" y="-2.4%" width="104.5%" height="109.5%" filterUnits="objectBoundingBox" id="filter-14">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.5 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="VIP0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组" transform="translate(4.771973, 8.000000)">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <g id="蒙版">
+                <use fill="#F5AF55" fill-rule="evenodd" xlink:href="#path-1"></use>
+                <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-1"></use>
+            </g>
+            <g id="矩形" mask="url(#mask-2)">
+                <use fill="black" fill-opacity="1" filter="url(#filter-6)" xlink:href="#path-5"></use>
+                <use fill="url(#linearGradient-4)" fill-rule="evenodd" xlink:href="#path-5"></use>
+            </g>
+            <g id="路径" mask="url(#mask-2)">
+                <use fill="black" fill-opacity="1" filter="url(#filter-9)" xlink:href="#path-8"></use>
+                <use fill="url(#linearGradient-7)" fill-rule="evenodd" xlink:href="#path-8"></use>
+            </g>
+            <polygon id="路径备份" fill="url(#linearGradient-10)" mask="url(#mask-2)" points="40.0849609 -4.55273438 44.2280273 13 55.9155273 13"></polygon>
+            <polygon id="路径备份" fill="url(#linearGradient-11)" mask="url(#mask-2)" transform="translate(6.225830, 4.223633) scale(-1, 1) translate(-6.225830, -4.223633) " points="-1.91503906 -4.55273437 2.22363281 13 14.3666992 13"></polygon>
+            <g id="路径" fill-rule="nonzero" mask="url(#mask-2)">
+                <use fill="black" fill-opacity="1" filter="url(#filter-13)" xlink:href="#path-12"></use>
+                <use fill="#643209" xlink:href="#path-12"></use>
+                <use fill="black" fill-opacity="1" filter="url(#filter-14)" xlink:href="#path-12"></use>
+            </g>
+        </g>
+    </g>
+</svg>
