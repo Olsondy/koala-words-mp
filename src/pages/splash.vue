@@ -39,7 +39,7 @@ export default {
     <div :class="{ hidden: videoReady }" class="poster absolute left-0 top-0 h-full w-full center">
       <image
         src="@src/assets/images/logo.png" alt=""
-        class="animated animated-zoom-in-down animated-duration-2s h-50 w-50 rounded-full"
+        class="h-50 w-50 animate-zoom-in-down animate-duration-2s rounded-full"
       />
     </div>
     <video

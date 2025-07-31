@@ -86,11 +86,11 @@ export default {
             <div class="flex basis-1/3 items-center justify-end">
               <i
                 v-if="checkedAnswer === option.id && correctAnswer === option.id" :key="option.id"
-                class="i-hugeicons-tick-01 animated animated-bounce-in h-6 w-6 app-text-success-color"
+                class="i-hugeicons-tick-01 h-6 w-6 animate-bounce-in app-text-success-color"
               />
               <i
                 v-if="checkedAnswer === option.id && correctAnswer !== option.id"
-                class="i-hugeicons-multiplication-sign animated h-6 w-6 animate-head-shake app-text-error-color"
+                class="i-hugeicons-multiplication-sign h-6 w-6 animate-head-shake app-text-error-color"
               />
             </div>
           </div>

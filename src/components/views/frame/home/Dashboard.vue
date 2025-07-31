@@ -6,7 +6,7 @@ const defaultFavorite = 'w-7 h-7 i-hugeicons:star text-black'
 const activeFavoriteClass = ref(defaultFavorite)
 const clickFavorite = () => {
   activeFavorite.value = !activeFavorite.value
-  activeFavoriteClass.value = activeFavorite.value ? 'w-9 h-9 i-lets-icons:star-fill app-active-color animated animated-bounce-in' : defaultFavorite
+  activeFavoriteClass.value = activeFavorite.value ? 'w-9 h-9 i-lets-icons:star-fill app-active-color animate-bounce-in' : defaultFavorite
   toggleDark()
 }
 
@@ -104,7 +104,7 @@ export default {
         </div>
         <div class="basis-4/5">
           <koala-btn animate-class="white-shine-badge" sizes="large" label="TPO & 词汇真题" @click="toQuestion">
-            <i class="i-hugeicons-arrow-right-02 ml-3 h-8 w-8 animate-route keyframes-route" />
+            <i class="i-hugeicons-arrow-right-02 ml-3 h-8 w-8" />
           </koala-btn>
         </div>
       </div>

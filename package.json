@@ -94,7 +94,6 @@
     "@vue/runtime-core": "^3.5.17",
     "@vue/test-utils": "^2.4.3",
     "@vue/tsconfig": "^0.5.1",
-    "animated-unocss": "^0.0.6",
     "eslint": "^8.56.0",
     "fant-axios-adapter": "^0.0.6",
     "lint-staged": "^15.2.0",

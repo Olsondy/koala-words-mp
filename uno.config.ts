@@ -5,12 +5,9 @@ import {
   transformerVariantGroup,
 } from 'unocss'
 import { presetUni } from '@uni-helper/unocss-preset-uni'
-import { animatedUno } from 'animated-unocss'
 
 export default defineConfig({
   presets: [
-    // animatedUno
-    animatedUno(),
     // 由 Iconify 提供支持的纯 CSS 图标解决方案
     presetIcons({
       scale: 1.2,
@@ -21,7 +18,7 @@ export default defineConfig({
       },
     }),
     /**
-     * unocss uni-app 小程序预设
+     * unocss uni-app 小程序预设 包含了基本的几个预设包 足够用
      * @see https://github.com/uni-helper/unocss-preset-uni
      */
     presetUni({
@@ -59,14 +56,6 @@ export default defineConfig({
       'box-shadow': '0 4px 30px rgba(0, 0, 0, 0.1)',
       'border': '1px solid rgba(255, 255, 255, 0.3)',
     }],
-    ['animate-route', { animation: 'routeAnimation 1.5s ease-in-out infinite' }],
-    [/^keyframes-route$/, () => `
-        @keyframes routeAnimation {
-            0% { transform: translateX(0); opacity: 0.6; }
-            50% { transform: translateX(-5px); opacity: 1; }
-            100% { transform: translateX(0); opacity: 0.6; }
-        }
-    `],
     ['animate-btn-border', { animation: 'clippath 3s infinite linear' }],
     [/^keyframes-border$/, () => `
       @keyframes clippath {

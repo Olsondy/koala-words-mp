@@ -4,6 +4,7 @@ const props = defineProps<{
   color?: string
   sizes?: string
   animateClass?: string
+  customerClass?: string
 }>()
 const emit = defineEmits(['click'])
 const colorClass = ref(props.color ? props.color : 'bg-black text-white')
@@ -37,7 +38,7 @@ export default {
 </script>
 
 <template>
-  <div class="w-full flex rounded-full" :class="[colorClass, sizeClass, animateClass]" @click="emit('click')">
+  <div class="w-full flex rounded-full" :class="[colorClass, sizeClass, animateClass, customerClass]" @click="emit('click')">
     <div class="inner w-full center">
       <span :class="fontSize">{{ label }}</span>
       <slot />
@@ -49,7 +50,7 @@ export default {
 .border-animate {
   position: relative;
   border: 2px solid black;
-  border-radius: 999px;
+  border-radius: 10px !important;
   cursor: pointer;
   &::before,
   &::after {
@@ -62,7 +63,7 @@ export default {
     border: 1px solid black;
     transition: all .5s;
     animation: clippath 3s infinite linear;
-    border-radius: 999px;
+    border-radius: 10px !important;
   }
 
   &::after {

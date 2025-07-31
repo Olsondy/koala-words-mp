@@ -115,7 +115,7 @@ export default {
                   <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
                 </div>
                 <div class="w-[60%]">
-                  <koala-btn animate-class="border-animate" label="开始学习" sizes="large" @click="toContainer" />
+                  <koala-btn animate-class="white-shine-badge" label="开始学习" sizes="large" @click="toContainer" />
                 </div>
               </div>
             </div>

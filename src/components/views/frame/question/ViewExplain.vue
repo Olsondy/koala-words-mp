@@ -123,6 +123,6 @@ export default {
 @apply 'i-hugeicons-star w-5 h-5 mr-1  text-black'
 }
 .favorited {
-@apply 'i-lets-icons-star-fill app-active-color h-6 w-7 animated animated-bounce-in'
+@apply 'i-lets-icons-star-fill app-active-color h-6 w-7 animate-bounce-in'
 }
 </style>
