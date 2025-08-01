@@ -49,11 +49,11 @@ export default {
         />
       </div>
       <div class="flex basis-2/3 flex-col items-start justify-center">
-        <label class="mb-5 typography-xl-[#dcdcdc]-extrabold-4">未登录</label>
+        <label class="mb-5 typography-xl-[#FFFFFF]-extrabold-4">请先登录</label>
         <div class="center flex-row">
           <div class="basis-1/3">
-            <div class="h-4.5 w-6">
-              <image src="@src/assets/images/vip.svg" alt="" class="mt-[2px] h-4.5 w-6" />
+            <div class="h-6 w-6">
+              <image src="@src/assets/images/vip.svg" alt="" class="h-6 w-6" />
             </div>
           </div>
           <div class="ml-2 basis-2/3">

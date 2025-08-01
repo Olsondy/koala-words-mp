@@ -29,7 +29,7 @@ const answerOptions = ref([
   {
     id: '4',
     name: '(D)',
-    word: 'expand',
+    word: 'Sustenance has no effect on the body\'s performance. Sustenance has no effect on th',
     translate: '扩张',
   },
 ])
@@ -38,8 +38,11 @@ const correctAnswer = ref('2')
 const chooseAnswer = (id: string) => {
   checkedAnswer.value = id
 }
+const isLoading = ref(true)
 onMounted(() => {
-
+  setTimeout(() => {
+    isLoading.value = false
+  }, 4000)
 })
 </script>
 
@@ -63,40 +66,43 @@ export default {
     </wd-popup>
     <!-- question -->
     <div class="h-full flex flex-col">
-      <div m="t-2 b-1" class="h-[15%] text-pretty typography-default-sm-normal-90-7">
-        Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts that
-        archaeologists now study.
-      </div>
-      <div class="h-[10%] text-pretty text-sm app-text-active-color leading-4">
-        Which of the following could best replace 'abandon' in this sentence?
-      </div>
-      <!-- answer option -->
-      <div class="h-[45%] typography-default-sm-normal-90-4">
-        <div
-          v-for="option in answerOptions" :key="option.id" class="mb-3 h-12 center rounded-xl bg-white"
-          :class="[checkedAnswer === option.id ? 'conrrect-container' : '']" @click="chooseAnswer(option.id)"
-        >
-          <div class="w-full flex flex-row" p="x-4 y-2">
-            <div class="flex basis-1/9 items-center">
-              <label>{{ option.name }}</label>
-            </div>
-            <div class="flex basis-2/3 items-center">
-              <label class="mr-1">{{ option.word }}</label>
-            </div>
-            <div class="flex basis-1/3 items-center justify-end">
-              <i
-                v-if="checkedAnswer === option.id && correctAnswer === option.id" :key="option.id"
-                class="i-hugeicons-tick-01 h-6 w-6 animate-bounce-in app-text-success-color"
-              />
-              <i
-                v-if="checkedAnswer === option.id && correctAnswer !== option.id"
-                class="i-hugeicons-multiplication-sign h-6 w-6 animate-head-shake app-text-error-color"
-              />
+      <div class="h-[80%] overflow-y-scroll">
+        <div m=" t-2 b-1" class="h-[15%] text-pretty typography-default-sm-normal-90-7">
+          Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts
+          that
+          archaeologists now study.
+        </div>
+        <div class="h-[10%] text-pretty text-sm app-text-active-color leading-4">
+          Which of the following could best replace 'abandon' in this sentence?
+        </div>
+        <!-- answer option -->
+        <div class="h-[45%] typography-default-sm-normal-90-3">
+          <div
+            v-for="option in answerOptions" :key="option.id" class="mb-3 h-15 center rounded-xl bg-white"
+            :class="[checkedAnswer === option.id ? 'conrrect-container' : '']" @click="chooseAnswer(option.id)"
+          >
+            <div class="w-full flex flex-row" p="x-4 y-2">
+              <div class="flex basis-1/9 items-center">
+                <label>{{ option.name }}</label>
+              </div>
+              <div class="flex basis-3/4 items-center">
+                <label class="mr-1">{{ option.word }}</label>
+              </div>
+              <div class="flex basis-1/4 items-center justify-end">
+                <i
+                  v-if="checkedAnswer === option.id && correctAnswer === option.id" :key="option.id"
+                  class="i-hugeicons-tick-01 h-6 w-6 animate-bounce-in app-text-success-color"
+                />
+                <i
+                  v-if="checkedAnswer === option.id && correctAnswer !== option.id"
+                  class="i-hugeicons-multiplication-sign h-6 w-6 animate-head-shake app-text-error-color"
+                />
+              </div>
             </div>
           </div>
-        </div>
-        <div v-if="checkedAnswer" class="mt-6 typography-sm-gray-900-medium-4">
-          正确答案: B
+          <div v-if="checkedAnswer" class="mt-6 typography-sm-gray-900-extrabold-4">
+            正确答案: B
+          </div>
         </div>
       </div>
       <!-- feature btn  -->
@@ -115,7 +121,7 @@ export default {
 
 <style scoped lang="scss">
 :deep(.explain-panel) {
-@apply 'h-[82vh] app-bg-color! p-3'
+@apply 'h-[82vh] app-bg-color! p-3 overflow-y-hidden!'
 }
 .conrrect-container {
 @apply 'app-border-color border-solid border-1 font-semibold'

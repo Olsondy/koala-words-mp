@@ -14,7 +14,7 @@ const props = defineProps<{
       :aria-label="props.notifications ? `${props.title} ${props.notifications} new notifications` : props.title"
     >
       <view>
-        <i class="h6 w6" :class="[`i-carbon-${icon}`, props.active ? 'text-black' : 'app-text-sub-color']"/>
+        <i class="h6 w6" :class="[`i-carbon-${icon}`, props.active ? 'text-black' : 'app-text-sub-color']" />
         <!--        <div class="t-icon" :class="[props.active ? `iconfont-${props.icon}-active` : `iconfont-${props.icon}`]"/>  -->
       </view>
       <!-- notification pill -->
@@ -24,9 +24,33 @@ const props = defineProps<{
       >
         <span class="text-[8px]">{{ props.notifications }}</span>
       </div>
-      <p class="text-lg" :class="[props.active ? 'underline underline-offset-8px' : 'app-text-sub-color']">
+      <div class="nav-title text-lg" :class="[props.active ? 'active' : 'app-text-sub-color']">
         {{ props.title }}
-      </p>
+      </div>
     </div>
   </div>
 </template>
+
+<style lang="scss" scoped>
+.nav-title {
+  position: relative;
+  transition: all 0.2s linear;
+}
+.nav-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top:100%;
+  border-bottom: 2px solid #000;
+  transition: 0.2s all linear;
+  transform: translateX(-50%) scaleX(0);
+}
+
+.nav-title.active {
+  &::after {
+    position: absolute;
+    width:100%;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+</style>
