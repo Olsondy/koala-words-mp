@@ -103,9 +103,6 @@ devDependencies:
   '@dcloudio/vite-plugin-uni':
     specifier: 3.0.0-4070520250711001
     version: 3.0.0-4070520250711001(@vueuse/core@12.8.2)(postcss@8.5.6)(vite@5.4.19)(vue@3.5.18)
-  '@iconify-json/bi':
-    specifier: ^1.2.0
-    version: 1.2.4
   '@iconify-json/carbon':
     specifier: ^1.2.0
     version: 1.2.11
@@ -118,6 +115,9 @@ devDependencies:
   '@iconify-json/line-md':
     specifier: ^1.2.0
     version: 1.2.8
+  '@iconify-json/lineicons':
+    specifier: ^1.2.0
+    version: 1.2.4
   '@mini-types/alipay':
     specifier: ^3.0.14
     version: 3.0.14
@@ -151,9 +151,6 @@ devDependencies:
   '@vue/tsconfig':
     specifier: ^0.5.1
     version: 0.5.1
-  animated-unocss:
-    specifier: ^0.0.6
-    version: 0.0.6(animate.css@4.1.1)(unocss@0.65.4)
   eslint:
     specifier: ^8.56.0
     version: 8.57.1
@@ -3206,12 +3203,6 @@ packages:
     deprecated: Use @eslint/object-schema instead
     dev: true
 
-  /@iconify-json/bi@1.2.4:
-    resolution: {integrity: sha512-ipD8nm86ovjgXGEJj/B5oSJGaEIsGgzrKqNT1ei66nRExzK6Mgh4an/efG30Xtvp2eQjz9eWN5kHmadbnjUmzw==}
-    dependencies:
-      '@iconify/types': 2.0.0
-    dev: true
-
   /@iconify-json/carbon@1.2.11:
     resolution: {integrity: sha512-fWcoR0V4dLGLsgUvgjioBcTmj+l8NlMMEP/aMMUwR9PWAr5mCBg52rsTe/bvOnL1zj9PUCNxaj2M4H27GrnO3g==}
     dependencies:
@@ -3232,6 +3223,12 @@ packages:
 
   /@iconify-json/line-md@1.2.8:
     resolution: {integrity: sha512-jWFsu6OZ1xAd4U0MLc/dgawC8nCbSn+a+WjTv+luiihpb6rrGLMw+Vy3wQ01hGf77v+fwt8sTvwm6K9zN3r4vQ==}
+    dependencies:
+      '@iconify/types': 2.0.0
+    dev: true
+
+  /@iconify-json/lineicons@1.2.4:
+    resolution: {integrity: sha512-OKvUL14Z7CgD027OWtse56GK0T8MDDMnFw75MjOlGAgleLJBR9Uue7nSEteF5K/fLjvSKtIhjnRLsN8BC3TpLg==}
     dependencies:
       '@iconify/types': 2.0.0
     dev: true
@@ -4728,12 +4725,6 @@ packages:
       - vue
     dev: true
 
-  /@unocss/autocomplete@0.51.13:
-    resolution: {integrity: sha512-SyI1SAFZ7Zaw4NqEdRUHPjCmTc/rSTRv1aasZlOC3x7mVG8j/R6+afyqFs4w3HUINJRc3d0tT/Uwfr7lD2GRSw==}
-    dependencies:
-      lru-cache: 9.1.2
-    dev: true
-
   /@unocss/cli@0.65.4:
     resolution: {integrity: sha512-D/4hY5Hezh3QETscl4i+ojb+q8YU9Cl9AYJ8v3gsjc/GjTmEuIOD5V4x+/aN25vY5wjqgoApOgaIDGCV3b+2Ig==}
     engines: {node: '>=14'}
@@ -4777,10 +4768,6 @@ packages:
       - supports-color
     dev: true
 
-  /@unocss/core@0.51.8:
-    resolution: {integrity: sha512-myHRKBphEN3h0OnsUhg2JaFKjFGfqF/jmmzZCCMNU5UmxbheZomXANNLYXVgEP6LHvd4xAF0DEzrOBcDPLf0HQ==}
-    dev: true
-
   /@unocss/core@0.62.4:
     resolution: {integrity: sha512-Cc+Vo6XlaQpyVejkJrrzzWtiK9pgMWzVVBpm9VCVtwZPUjD4GSc+g7VQCPXSsr7m03tmSuRySJx72QcASmauNQ==}
     dev: true
@@ -4817,12 +4804,6 @@ packages:
       - eslint
       - supports-color
       - typescript
-    dev: true
-
-  /@unocss/extractor-arbitrary-variants@0.51.8:
-    resolution: {integrity: sha512-cCsdRLqmt3adcaRtoIP2pC8mYgH3ed8DEES3E7VOWghqLjwLULUMyBS+vy7n9CvnV75kuTKb1bZ+k9eu/rfh2w==}
-    dependencies:
-      '@unocss/core': 0.51.8
     dev: true
 
   /@unocss/extractor-arbitrary-variants@0.65.4:
@@ -4886,13 +4867,6 @@ packages:
     resolution: {integrity: sha512-vmqjYauOI/O0SYqQPoseEfask3k7NYofeq25JQHuzOeHDs4a4THsWbd+bqwGuj0yaYXbQE+UFVHpCL1C3MSZrg==}
     dependencies:
       '@unocss/core': 66.3.3
-    dev: true
-
-  /@unocss/preset-mini@0.51.8:
-    resolution: {integrity: sha512-eDm70Kuw3gscq2bjjmM7i11ox2siAbzsI9dIIpJtXntuWdzwlhqNk40YH/YnM02OfWVi8QLdWuye4wOA3//Fjw==}
-    dependencies:
-      '@unocss/core': 0.51.8
-      '@unocss/extractor-arbitrary-variants': 0.51.8
     dev: true
 
   /@unocss/preset-mini@0.65.4:
@@ -5577,22 +5551,6 @@ packages:
 
   /alien-signals@1.0.13:
     resolution: {integrity: sha512-OGj9yyTnJEttvzhTUWuscOvtqxq5vrhF7vL9oS0xJ2mK0ItPYP1/y+vCFebfxoEyAz0++1AIwJ5CMr+Fk3nDmg==}
-    dev: true
-
-  /animate.css@4.1.1:
-    resolution: {integrity: sha512-+mRmCTv6SbCmtYJCN4faJMNFVNN5EuCTTprDTAo7YzIGji2KADmakjVA3+8mVDkZ2Bf09vayB35lSQIex2+QaQ==}
-    dev: true
-
-  /animated-unocss@0.0.6(animate.css@4.1.1)(unocss@0.65.4):
-    resolution: {integrity: sha512-JC7dCCulGZedisB1t/xB6pXuIWTr0Sci7UrLitelSy7dSU6z/S2UHOlThmb/bvGtNiARyGb0lidLB4xGZ9xMxg==}
-    peerDependencies:
-      animate.css: '>=4.1.1'
-      unocss: '>=0.50.4'
-    dependencies:
-      '@unocss/autocomplete': 0.51.13
-      '@unocss/preset-mini': 0.51.8
-      animate.css: 4.1.1
-      unocss: 0.65.4(postcss@8.5.6)(vite@5.4.19)(vue@3.5.18)
     dev: true
 
   /ansi-escapes@4.3.2:
@@ -9079,11 +9037,6 @@ packages:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
     dependencies:
       yallist: 3.1.1
-
-  /lru-cache@9.1.2:
-    resolution: {integrity: sha512-ERJq3FOzJTxBbFjZ7iDs+NiK4VI9Wz+RdrrAB8dio1oV+YvdPzUEE4QNiT2VD51DkIbCYRUUzCRkssXCHqSnKQ==}
-    engines: {node: 14 || >=16.14}
-    dev: true
 
   /magic-string@0.30.17:
     resolution: {integrity: sha512-sNPKHvyjVf7gyjwS4xGTaW/mCnF8wnjtifKBEhxfZ7E/S8tQ0rssrwGNn6q8JH/ohItJfSQp9mBtQYuTlH5QnA==}
