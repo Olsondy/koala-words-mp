@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { nextQuestionKey } from '@src/types'
+
 const props = defineProps<{ type?: string }>()
 
 const showExplain = ref(false)
@@ -32,13 +34,8 @@ const answerOptions = ref([
     translate: '扩张',
   },
 ])
-const checkedAnswer = ref('')
-const correctAnswer = ref('2')
-const chooseAnswer = (id: string) => {
-  checkedAnswer.value = id
-}
-const isLoading = ref(true)
 
+const isLoading = ref(true)
 const getQuestion = () => {
   setTimeout(() => {
     isLoading.value = false
@@ -49,10 +46,16 @@ const againQuestion = () => {
   isLoading.value = true
   getQuestion()
 }
+const checkedAnswer = ref('')
+const correctAnswer = ref('2')
+const chooseAnswer = (id: string) => {
+  checkedAnswer.value = id
+}
+
 onMounted(() => {
   getQuestion()
 })
-provide('nextQuestion', {
+provide(nextQuestionKey, {
   toggleExplainPanel,
   againQuestion,
 })
@@ -83,12 +86,12 @@ export default {
     <div v-else class="h-full flex flex-col">
       <div class="h-[80%] animate-fade-in animate-duration-500 overflow-y-scroll">
         <div class="mb-5">
-          <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-7" m="t-2 b-2">
+          <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-5" m="t-2 b-2">
             Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts
             that
             archaeologists now study.
           </div>
-          <div class="mb-2 min-h-[10%] text-pretty text-sm app-text-active-color leading-4">
+          <div class="mb-2 min-h-[10%] text-pretty text-sm app-text-active-color leading-5">
             Which of the following could best replace 'abandon' in this sentence?Which of the following could best
             replace 'abandon' in this sentence?
           </div>

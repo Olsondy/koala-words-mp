@@ -1,3 +1,5 @@
+import type { InjectionKey } from 'vue'
+
 export interface IBaseResponse<T> {
   success: boolean
   msgCode: number | null
@@ -60,3 +62,10 @@ export interface ActionSheetDict {
   name: string
   value: string
 }
+
+interface NextQuestionProvider {
+  toggleExplainPanel: () => void
+  againQuestion: () => void
+}
+
+export const nextQuestionKey: InjectionKey<NextQuestionProvider> = Symbol('nextQuestion')

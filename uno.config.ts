@@ -123,6 +123,7 @@ export default defineConfig({
     ['app-bg-white-color', 'bg-[#F4F2EE]'],
     ['app-nav-bg-color', 'bg-[#333333]'],
     ['app-border-color', 'border-[#333333]'],
+    ['app-border-sub-color', 'border-[#DCDCDC]'],
     ['app-active-color', 'text-[#F59100]'],
     ['app-text-active-color', 'text-[#825000]'],
     ['app-text-error-color', 'text-[#F95122]'],

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { nextQuestionKey } from '@src/types'
+
 const props = defineProps<{
   type?: string
 }>()
@@ -15,16 +17,14 @@ onMounted(() => {
   }).exec()
 })
 
-const { toggleExplainPanel, againQuestion } = inject('nextQuestion') as {
-  toggleExplainPanel: () => void
-  againQuestion: () => void
-}
+const nextQuestion = inject(nextQuestionKey)
 
 const nextQa = () => {
-  if (toggleExplainPanel && againQuestion) {
-    toggleExplainPanel()
-    againQuestion()
+  if (!nextQuestion) {
+    throw new Error('nextQuestion provider not found')
   }
+  nextQuestion.toggleExplainPanel()
+  nextQuestion.againQuestion()
 }
 
 const answerOptions = ref([
@@ -78,11 +78,11 @@ export default {
   <!-- explain -->
   <div class="h-full flex flex-col">
     <div class="h-[80%] flex flex-col overflow-y-scroll">
-      <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-5" m="t-2 b-2">
+      <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-5" m="t-2 b-4">
         Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts that
         archaeologists now study.
       </div>
-      <div class="mb-2 min-h-[10%] text-pretty typography-default-sm-normal-90-5">
+      <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-5">
         许多古代文明因气候变化不得不放弃他们的定居点，留下了现在考古学家研究的文物。
       </div>
       <div class="mb-2 min-h-[8%] text-pretty text-sm app-text-active-color leading-5">
@@ -149,13 +149,14 @@ export default {
         <koala-btn label="再做一题" sizes="h-12" ml-3 w-full @click="nextQa" />
       </template>
       <template v-else>
-        <koala-btn label="'返回收藏'" sizes="h-12" color="bg-white text-black" w-full />
+        <koala-btn label="返回收藏" sizes="h-12" color="bg-white text-black" w-full />
       </template>
     </div>
   </div>
 </template>
 
 <style scoped lang="scss">
+/** deprecated */
 .word::before {
   content: '';
   float:right;
@@ -165,6 +166,7 @@ export default {
 .word-expand::after {
   content: 'more';
 }
+/** icon */
 .no-favorite-icon {
 @apply 'i-lets-icons-star-light w-6 h-6  text-[#666666]'
 }
