@@ -1,133 +1,152 @@
 <script setup lang="ts">
-import ZSwiper from '@zebra-ui/swiper/components/z-swiper/z-swiper.vue'
-import ZSwiperItem from '@zebra-ui/swiper/components/z-swiper-item/z-swiper-item.vue'
-import { Pagination } from '@zebra-ui/swiper/modules'
 import useStore from '@src/stores'
+import { useMessage } from '@/uni_modules/wot-design-uni'
 
+const message = useMessage()
 const store = useStore()
-const bgUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/index_bg_new.webp?sign=4bb8751f9c6714ca9addba1f9bae94d9&t=1753503237')
 // update localStorage with state changes
 store.$subscribe((_mutation, state) => {
   uni.setStorageSync('koala', JSON.stringify(state))
 })
-
+store.activeSidebarComponent = 'my'
 // 延迟加载行为, 如果需要预加载一些功能可以使用
 setTimeout(() => {
   store.delayLoading = false
   // console.log('%c storage loading successfully....', 'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;')
 }, 2000)
 
-// TODO 加载用户信息
-// const userRes = await LoginApi.getCurrentInfo()
-// let userInfo: IUser = null
-// if (userRes && userRes?.success) {
-//   userInfo = userRes.data
-// }
+const onChooseAvatar = (e: any) => {
+  console.log('pick avatar', e)
+}
+const pickNickName = (e: any) => {
+  console.log('pick name', e)
+}
 
-const modules = ref([Pagination])
-const list = ref(
-  Array.from({
-    length: 5,
-  }).map((item, index) => {
-    return {
-      book: `Slide ${index + 1}`,
-      bookName: `Slide ${index + 1}`,
-      id: index + 1,
-    }
-  }),
-)
-const onSetTranslate = (swiper: { slides: string | any[] }, translate: any) => {
-  const scaleStep = 0.2
-  const zIndexMax = swiper.slides.length
-  // 循环遍历每个swiper-item
-  for (let i = 0; i < swiper.slides.length; i += 1) {
-    const slideEl = swiper.slides[i]
-    // 每个swiper-item的进度
-    const slideProgress = swiper.slides[i].progress
-    const absProgress = Math.abs(slideProgress)
-    let modify = 1
-    if (absProgress > 1) {
-      modify = (absProgress - 1) * 0.3 + 1
-    }
-    // 计算swiper-item的样式 (这里只显示前后卡片)
-    let translate = '0%'
-    if (slideProgress === 0 || Math.abs(slideProgress) === 1) {
-      translate = `${slideProgress * modify * 30}%`
-    }
-    // console.log('====================', slideProgress)
-    const scale = 1 - absProgress * scaleStep
-    const zIndex = zIndexMax - Math.abs(Math.round(slideProgress))
-    // 最终赋值给swiper-item的样式
-    slideEl.style.transform = `translateX(${translate}) scale(${scale})`
-    slideEl.style.zIndex = zIndex
-    if (absProgress > 3) {
-      slideEl.style.opacity = 0
-    }
-    else {
-      slideEl.style.opacity = 1
-    }
+const avatarFullUrl = ref('')
+const randnumAvatar = () => {
+  const minCeiled = Math.ceil(0)
+  const maxFloored = Math.floor(15)
+  const fileName = Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled)
+  const staticDomain = import.meta.env.VITE_STORATE_URL
+  avatarFullUrl.value = `${staticDomain}/avatar_${fileName}.webp`
+  // console.log('avatarFullUrl.value', avatarFullUrl.value)
+}
+
+const showAuth = ref(false)
+const sessionExpire = ref(false)
+
+const checkUser = () => {
+  console.log('========= 检查用户登录态是否过期')
+  // #ifdef MP-WEIXIN
+  wx.checkSession({
+    success() {
+      console.log('====== session key not expired')
+      sessionExpire.value = true
+    },
+    fail() {
+      console.log('====== sorry....session key not expired')
+      sessionExpire.value = false
+    },
+  })
+  // #endif
+  const token = uni.getStorageSync('Authorization')
+  if (!sessionExpire.value || !token) {
+    // need login
+    // auth
+    message
+      .show({
+        title: '申请获取以下权限',
+        msg: '获得你的公开信息(昵称、头像)',
+        confirmButtonText: '授权微信登录',
+        confirmButtonProps: {
+          type: 'success',
+        },
+        closeOnClickModal: false,
+      })
+      .then(() => {
+        // store.login().then(() =>{
+
+        // })
+
+        // 加载随机头像
+        randnumAvatar()
+        showAuth.value = true
+      })
+      .catch(() => {
+
+      })
+  }
+  else {
+    // TODO 加载用户信息
+    // const userRes = await LoginApi.getCurrentInfo()
+    // let userInfo: IUser = null
+    // if (userRes && userRes?.success) {
+    //   userInfo = userRes.data
+    // }
   }
 }
 
-const onSetTransition = (swiper: { slides: any[] }, duration: any) => {
-  swiper.slides.forEach((el) => {
-    // 为每个swiper-item设置transitionDuration
-    el.style.transitionDuration = `${duration}ms`
-  })
-}
-
-const toContainer = () => {
-  uni.reLaunch({
-    url: '/pages/container', // 主页路径
-  })
-  // 跳转到我的菜单下
-  store.activeSidebarComponent = 'my'
-}
-</script>
-
-<!-- 允许样式穿透 -->
-<script lang="ts">
-export default {
-  options: { styleIsolation: 'shared' },
-}
+onMounted(() => {
+  checkUser()
+})
 </script>
 
 <template>
-  <div class="h-100vh w-full bg-cover" :style="`background-image: url('${bgUrl}')`">
-    <div class="h-full center flex-col glass-panel">
-      <div class="h-[20%] flex flex-col items-center justify-end">
-        <label class="mb-5 typography-lg-gray-100-extrabold-5">请选择你的备考词汇</label>
-        <label class="mb-5 typography-sm-[#dcdcdc]-normal-5">随时可更换词汇</label>
+  <wd-message-box />
+  <wd-popup
+    v-model="showAuth" position="bottom" custom-style="height: 350px;border-radius:32rpx;"
+    :close-on-click-modal="false" closable @close="checkUser"
+  >
+    <div class="h-full flex flex-col">
+      // #ifdef MP-WEIXIN
+      <div class="h-[15%] flex items-center">
+        <div class="px-5 typography-default-base-extrabold-900-4">
+          获取您的昵称、头像
+        </div>
       </div>
-      <div class="h-[70%] w-full">
-        <ZSwiper
-          :custom-style="{ height: '550px' }" :modules="modules" grab-cursor pagination :slides-per-view="1"
-          watch-slides-progress @set-translate="onSetTranslate" @set-transition="onSetTransition"
+      <div class="h-[15%] center">
+        <div class="typography-xs-[#999999]-normal-4">
+          用户头像、昵称，主要用于向用户提供具有辨识度的用户中心界面
+        </div>
+      </div>
+      <div class="h-[25%] center">
+        <wd-button custom-class="avatar-choose" size="small" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
+          <image :src="avatarFullUrl" class="h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover" />
+        </wd-button>
+        <div
+          class="relative left-[-25px] top-[30px] h-8 w-8 flex items-center justify-center rounded-full bg-white opacity-90"
         >
-          <ZSwiperItem v-for="item in list" :key="item.id">
-            <div class="h-[550px] w-full flex items-start justify-center">
-              <!-- book container -->
-              <div class="mt-5 h-[75%] w-[280px] flex flex-col items-center justify-start rounded-2xl bg-white pt-10">
-                <div class="h-[55%] w-[60%] center flex-col bg-cover">
-                  <image src="@src/assets/images/IELTS.png" alt="" class="h-[200px] w-[150px] rounded-lg" />
-                </div>
-                <div class="h-[18%] center">
-                  <label class="typography-xs-[#999999]-normal-0">学习进度 100%</label>
-                </div>
-                <div class="w-[60%]">
-                  <koala-btn animate-class="white-shine-badge" label="开始学习" sizes="large" @click="toContainer" />
-                </div>
-              </div>
-            </div>
-          </ZSwiperItem>
-        </ZSwiper>
+          <i class="i-hugeicons:pencil-edit-02 h-5 w-5" />
+        </div>
+      </div>
+      <div class="h-[15%] center flex-row">
+        <div class="basis-1/7 typography-sm-[#999999]-normal-4">
+          昵称
+        </div>
+        <div class="basis-2/5">
+          <wd-input type="nickname" placeholder="使用微信昵称" custom-input-class="nickname-input" @blur="pickNickName" />
+        </div>
+      </div>
+      // #endif
+      <div class="h-[15%] w-100 center">
+        <div class="basis-1/3">
+          <koala-btn label="保存" />
+        </div>
       </div>
     </div>
-  </div>
+  </wd-popup>
+  <Entry class="entry-class" />
 </template>
 
-<style lang="scss" scoped>
-:deep(.swiper-pagination-bullet-active) {
-  background-color: #ffffff;
+<route lang="yaml">
+  layout: main
+</route>
+
+<style scoped lang="scss">
+:deep(.avatar-choose) {
+  @apply 'bg-transparent! h-20! w-20! rounded-full!'
+}
+:deep(.nickname-input) {
+  @apply 'border-1! '
 }
 </style>

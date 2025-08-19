@@ -5,6 +5,7 @@
 
 interface NavigateToOptions {
   url: "/pages/index" |
+       "/pages/book" |
        "/pages/container" |
        "/pages/duration" |
        "/pages/more" |

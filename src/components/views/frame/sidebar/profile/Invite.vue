@@ -1,18 +1,4 @@
 <script setup lang="ts">
-const tab = ref<number>(0)
-const tabs = ref([
-  {
-    tabId: 1,
-    tabName: '邀请好友',
-  },
-  {
-    tabId: 2,
-    tabName: '购买时长',
-  },
-])
-const back = () => {
-  router.back()
-}
 </script>
 
 <!-- 允许样式穿透 -->
@@ -70,11 +56,11 @@ export default {
           </div>
         </div>
       </div>
-      <div class="mt-3 indent-7 typography-xs-amber-900-normal-4">
+      <div class="indent-7 typography-xs-amber-900-normal-4" m="t-3 b-2">
         <label>可重复领取, 限时活动</label>
       </div>
-      <div class="flex flex-row">
-        <div class="ml-7 mr-4 mt-2 basis-4/6">
+      <div class="center flex-row">
+        <div class="ml-7 mr-4 mt-1 basis-4/6">
           <wd-input type="text" placeholder="请输入好友的邀请码" custom-input-class="invite-input" custom-class="invite-input-root"/>
         </div>
         <div class="grow"/>
@@ -92,10 +78,10 @@ export default {
   @apply 'rounded-lg'
 }
 :deep(.invite-input) {
-  @apply 'h-9 rounded-sm'
+  @apply 'h-10 rounded-sm px-2'
 }
 :deep(.invite-input-root::after) {
-  @apply 'bg-transparent'
+  @apply 'bg-transparent h-0!'
 }
 :deep(.wd-input__placeholder) {
   @apply 'px-2'

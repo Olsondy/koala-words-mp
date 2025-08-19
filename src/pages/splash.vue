@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const videoUrl = ref('https://koala-bucket-2025724-1309211134.cos.ap-shanghai.myqcloud.com/assets/videos/splash_koala.mp4')
+const videoUrl = ref('https://koala.techwork.cloud/splash_koala_compressed.mp4')
 
 const videoPlayer = ref()
 const videoReady = ref(false)

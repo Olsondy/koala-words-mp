@@ -2,7 +2,12 @@
   "pages": [
     {
       "path": "pages/index",
-      "type": "home"
+      "type": "home",
+      "layout": "main"
+    },
+    {
+      "path": "pages/book",
+      "type": "page"
     },
     {
       "path": "pages/container",

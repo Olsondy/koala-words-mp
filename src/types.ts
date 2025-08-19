@@ -1,51 +1,38 @@
 import type { InjectionKey } from 'vue'
 
-export interface IBaseResponse<T> {
-  success: boolean
-  msgCode: number | null
-  code: number | null
-  msg: string | null
-  data: T | null
+export interface WechatLoginBody {
+  /** 客户端 ID */
+  loginCode?: string
 }
 
-export interface IPageData<T> {
-  total: number
-  list: T[] | null
+/** login token data */
+export interface LoginToken {
+  /** 授权令牌 */
+  access_token?: string
+  /** 应用id */
+  client_id?: string
+  /** 授权令牌 access_token 的有效期 */
+  expire_in?: number
+  /** 用户 openid */
+  openid?: string
+  /** 刷新令牌 refresh_token 的有效期 */
+  refresh_expire_in?: number
+  /** 刷新令牌 */
+  refresh_token?: string
+  /** 令牌权限 */
+  scope?: string
 }
 
 export interface IUser {
-  userId?: string
   userCode?: string
   userName: string
   mobile?: number
-  email: string
-  avatar: string
   token: string
   lastSeen: number
-  contacts?: IContact[]
-}
-
-export interface IContact {
-  userId?: string
-  userCode?: string
-  userName: string
-  sex?: string
-  mobile?: number
-  email: string
-  avatar?: string
-  lastSeen?: number
-  friendsUserCode?: string
-  friendsName?: string
-  secretWord?: string
-  blockState?: boolean
-  [d: string]: any
 }
 
 export interface ISettings {
   lastSeen: boolean
-  readReceipt: boolean
-  joiningGroups: boolean
-  privateMessages: boolean
   darkMode: boolean
   borderedTheme: boolean
   allowNotifications: boolean

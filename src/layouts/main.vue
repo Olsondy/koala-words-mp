@@ -3,7 +3,7 @@ import useStore from '@src/stores'
 
 const store = useStore()
 const windowHeight = ref(uni.getWindowInfo().windowHeight)
-const bgUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/index_bg_new.webp?sign=1cf94c8b197106ff6bd746c66d89ece3&t=1753504843')
+const bgUrl = ref('https://koala.techwork.cloud/index_bg_new.webp')
 
 const settingBackground = computed(() => {
   return store.activeSidebarComponent === '' || store.activeSidebarComponent === 'dashboard'

@@ -15,11 +15,11 @@ export default uni(
     ],
   },
   {
-    files: ['**/*.vue', '**/*.ts'],
+    files: ['**/**'],
     rules: {
       'style/semi': ['error', 'never'],
       'vue/multi-word-component-names': 'off',
-      'unused-imports/no-unused-vars': 'warn',
+      'unused-imports/no-unused-imports': 'off',
       'no-debugger': 'warn',
       'no-restricted-syntax': 'off',
       'no-undefined': 'off',
@@ -30,6 +30,7 @@ export default uni(
       'antfu/top-level-function': 'off',
       // 闭合标签前留空格检查
       'vue/html-closing-bracket-spacing': 'off',
+      'vue/no-unused-vars': 'off',
       // 结尾是否逗号
       'style/comma-dangle': 'warn',
     },

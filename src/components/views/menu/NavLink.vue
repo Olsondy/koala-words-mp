@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <div class="md:mb-6 xs:mb-0">
     <div
-      class="group relative h-5rem w-3rem text-center leading-8 focus:outline-none" :title="props.title"
+      class="group relative h-5rem text-center leading-8 focus:outline-none" :title="props.title"
       :aria-label="props.notifications ? `${props.title} ${props.notifications} new notifications` : props.title"
     >
       <view>

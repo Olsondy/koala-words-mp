@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const hasFlipped = ref(false)
-</script>`
+</script>
 
 <!-- 允许样式穿透 -->
 <script lang="ts">

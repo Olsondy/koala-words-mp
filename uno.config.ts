@@ -41,7 +41,7 @@ export default defineConfig({
   rules: [
     ['app-color', { color: '#333333' }],
     ['app-theme-color', { 'background-color': '#333333' }],
-    // 词汇毛玻璃效果
+    // 毛玻璃效果
     ['glass', {
       'background': 'rgba(255, 255, 255, 0.1)',
       'backdrop-filter': 'blur(10px)',
@@ -80,6 +80,19 @@ export default defineConfig({
         0% { left: -100%; }
         20% { left: 100%; } 
         100% { left: 100%; }
+      }
+    `],
+    ['animate-slide-enter', { animation: 'slide-enter 1s both 1' }],
+    [/^keyframes-slide$/, () => `
+      @keyframes slide-enter {
+        0% { 
+          transform: translateY(10px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0px);
+          opacity: 1;
+        }
       }
     `],
   ],

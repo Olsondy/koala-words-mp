@@ -2,13 +2,11 @@
 import { useI18n } from 'vue-i18n'
 import useStore from '@src/stores'
 import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
-
 // const { t } = useI18n()
 const store = useStore()
 // const message = useMessage()
 // const toast = useToast()
-// const avatarUrl = ref('https://636c-cloud1-1g4oodgt0aed78ae-1371180631.tcb.qcloud.la/avatar.webp?sign=b893de6de7f536abce4c62cec543b297&t=1753461345')
-const avatarUrl = ref('')
+const avatarUrl = ref('https://koala.techwork.cloud/0008.jpg')
 // 设置头像图片
 const avatarStyle = computed(() => ({
   'background-image': avatarUrl.value ? `url('${avatarUrl.value}') !important` : null,
@@ -21,7 +19,7 @@ onMounted(() => {
 
 const switchBook = () => {
   uni.reLaunch({
-    url: '/pages/index', // 主页路径
+    url: '/pages/book', // 主页路径
   })
 }
 const toUseDuration = () => {
@@ -29,6 +27,21 @@ const toUseDuration = () => {
   // 离开页面. 重置容器默认组件
   store.activeSidebarComponent = ''
 }
+
+const toLogin = () => {
+  // login
+}
+
+// const getPhoneNumber = (e: any) => {
+//   console.log('getPhoneNumber', e.detail)
+//   console.log(e.detail.encryptedData) // 获取加密数据
+//   console.log(e.detail.iv) // 获取加密算法的初始向量
+
+//   const { detail: { code, encryptedData, iv, errMsg } } = e
+//   if (errMsg === 'getPhoneNumber:ok') {
+//     // 获取成功，做对应操作
+//   }
+// }
 </script>
 
 <!-- 允许样式穿透 -->
@@ -42,13 +55,10 @@ export default {
   <div class="h-full">
     <div class="h-[12%] flex flex-row py-2">
       <!-- avatar -->
-      <div class="center basis-1/3">
-        <div
-          :style="avatarStyle"
-          class="avatar h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover"
-        />
+      <div class="center basis-2/5">
+        <div :style="avatarStyle" class="avatar h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover" />
       </div>
-      <div class="flex basis-2/3 flex-col items-start justify-center">
+      <div class="flex basis-2/3 flex-col items-start justify-center" @click="toLogin">
         <label class="mb-5 typography-xl-[#FFFFFF]-extrabold-4">请先登录</label>
         <div class="center flex-row">
           <div class="basis-1/3">
@@ -57,12 +67,12 @@ export default {
             </div>
           </div>
           <div class="ml-2 basis-2/3">
-            <label class="typography-xs-[#dcdcdc]-extralight-4">651651615</label>
+            <label class="typography-xs-[#FFFFFF]-extralight-4">651651615</label>
           </div>
         </div>
       </div>
-      <div class="center basis-1/6">
-        <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#dcdcdc]" />
+      <div class="center basis-2/6" @click="toLogin">
+        <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#333333]" />
       </div>
     </div>
     <div class="h-[88%] flex flex-col overflow-y-auto app-bg-color">
@@ -107,6 +117,7 @@ export default {
               </div>
             </div>
             <div class="mt-5 w-full flex flex-row">
+              <!-- 进度条实现 -->
               <div class="loader w-2/3">
                 <div class="loading-bar-background">
                   <div class="loading-bar" :style="{ '--percentage-value': currentUserProcess }">
@@ -131,7 +142,9 @@ export default {
             </div>
           </div>
         </div>
-        <div class="mb-3 h-1/8 rounded-lg bg-white" />
+        <div class="mb-3 h-1/8 rounded-lg bg-white">
+          // TODO
+        </div>
         <div class="h-1/5 rounded-lg bg-white" />
       </div>
     </div>

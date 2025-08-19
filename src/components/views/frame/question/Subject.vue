@@ -84,7 +84,7 @@ export default {
       <LoadingList v-for="item in 4" :key="item" />
     </div>
     <div v-else class="h-full flex flex-col">
-      <div class="h-[80%] animate-fade-in animate-duration-500 overflow-y-scroll">
+      <div class="h-[80%] overflow-y-scroll animate-slide-enter keyframes-slide">
         <div class="mb-5">
           <div class="min-h-[10%] text-pretty typography-default-sm-normal-90-5" m="t-2 b-2">
             Many ancient civilizations had to abandon their settlements due to climate change, leaving behind artifacts

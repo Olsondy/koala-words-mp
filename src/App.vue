@@ -22,6 +22,11 @@ onLaunch(() => {
   console.log('================> current device', deviceInfo)
   uni.setStorageSync('platform', JSON.stringify(deviceInfo?.osName))
   store.appPlatform = deviceInfo?.osName
+
+  // 获取小程序appid
+  const accountInfo = uni.getAccountInfoSync()
+  console.log('================> current appid', accountInfo.miniProgram.appId)
+  store.appId = accountInfo.miniProgram.appId
   // #endif
   // 检查是否首次启动
   const firstLaunch = uni.getStorageSync('firstLaunch')
@@ -43,26 +48,6 @@ onShow(async () => {
       store.networkStatus = res.networkType === 'none'
     },
   })
-
-  // #ifdef MP-WEIXIN
-  wx.getPrivacySetting({
-    success: (res) => {
-      console.log('----------------> policy', res.needAuthorization)
-      if (res.needAuthorization) {
-        wx.requirePrivacyAuthorize({
-          success: (res) => {
-            console.log('用户同意授权')
-            console.log(res)
-          },
-          fail: () => {
-            console.log('用户拒绝授权')
-            wx.exitMiniProgram()
-          },
-        })
-      }
-    },
-  })
-  // #endif
 })
 
 onHide(() => {
