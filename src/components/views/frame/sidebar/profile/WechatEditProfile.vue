@@ -47,10 +47,10 @@ watch(() => props.modelValue, (newVal) => {
   }
 })
 
-onLoad(() => {
+onMounted(() => {
   wx.getPrivacySetting({
     success: (res) => {
-      console.log(res) // 返回结果为: res = { needAuthorization: true/false, privacyContractName: '《xxx隐私保护指引》' }
+      // console.log(res) // 返回结果为: res = { needAuthorization: true/false, privacyContractName: '《xxx隐私保护指引》' }
       needAuthorization.value = res.needAuthorization
       privacyContractName.value = res.privacyContractName
     },

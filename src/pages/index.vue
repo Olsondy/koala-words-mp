@@ -9,7 +9,7 @@ if (!firstLaunch) {
   uni.setStorageSync('firstLaunch', JSON.stringify('ok'))
 }
 
-const videoUrl = ref('https://koala.techwork.cloud/assets/splash_koala.mp4')
+const videoUrl = ref('https://koala.techwork.cloud/assets/splash_koala-3k.mp4')
 const videoReady = ref(false)
 const onVideoLoaded = () => {
   videoReady.value = true
@@ -19,9 +19,10 @@ const onVideoEnded = () => {
 }
 const onErrorVideo = () => {
   // 没有视频也要跳转
+  videoReady.value = true
   setTimeout(() => {
     showSlash.value = false
-  }, 5000)
+  }, 3000)
 }
 
 const store = useStore()
@@ -59,17 +60,22 @@ export default {
     </div>
     <video
       class="poster h-full w-full" :class="[videoReady ? 'visible' : 'hidden']" :src="videoUrl" autoplay
-      :controls="false" :muted="true" :enable-progress-gesture="false" @loadedmetadata="onVideoLoaded"
-      @waiting="videoReady = false" @ended="onVideoEnded" @error="onErrorVideo"
+      :controls="false" :muted="true" :enable-progress-gesture="false" object-fit="cover"
+      @loadedmetadata="onVideoLoaded" @waiting="videoReady = false" @ended="onVideoEnded" @error="onErrorVideo"
     />
     <!-- <video
       v-if="showVideo" class="h-full w-full" :src="videoUrl" :controls="false" autoplay :muted="muted"
       object-fit="fill" @loadeddata="onVideoLoaded"
     /> -->
+    <view class="absolute left-5 top-13 app-text-color">
+      <wd-button size="small" type="info" @click="showSlash = false">
+        跳过
+      </wd-button>
+    </view>
   </view>
   <view v-else>
     <!-- #ifdef MP-WEIXIN -->
-    <wechat-login/>
+    <wechat-login />
     <!-- #endif -->
     <Entry class="entry-class" />
   </view>

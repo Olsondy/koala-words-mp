@@ -29,6 +29,10 @@ const toEditProfile = () => {
   showEditProfile.value = true
   // #endif
 }
+const openGroupQRCode = ref(false)
+const toContact = (detail: any) => {
+  console.log('to contact', detail)
+}
 </script>
 
 <!-- 允许样式穿透 -->
@@ -76,7 +80,7 @@ export default {
           <div class="w-full flex flex-col items-start justify-center">
             <div class="w-full flex flex-row">
               <div class="w-2/3 typography-lg-gray-900-extrabold-4">
-                可使用时长7天
+                可使用时长0天
               </div>
               <div class="mr-3 w-1/3 center">
                 <label class="typography-sm-[#999999]-normal-4">获取时长</label>
@@ -132,19 +136,74 @@ export default {
             </div>
           </div>
         </div>
-        <div class="mb-3 h-1/8 rounded-lg bg-white">
-          // TODO
+        <div class="mb-3 h-1/8 rounded-lg bg-white" @click="openGroupQRCode = true">
+          <div class="h-full w-full flex flex-row">
+            <div class="w-2/5 flex items-center px-4">
+              <label class="typography-lg-[#333333]-extrabold-0">学习秘籍</label>
+            </div>
+            <div class="w-full flex flex-col items-start justify-center">
+              <div class="w-full flex flex-row">
+                <div class="w-5/6 flex items-center justify-end">
+                  <label class="typography-sm-[#999999]-normal-4">词汇加口语，让你备考效率翻倍</label>
+                </div>
+                <div class="w-1/6 flex items-center">
+                  <i class="i-hugeicons:arrow-right-01 w-5" ml-1 dark:app-text-color />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="h-1/5 rounded-lg bg-white" />
+        <div class="h-1/5 rounded-lg bg-white">
+          <div class="h-full flex flex-col px-4 py-8">
+            <div class="h-1/4 typography-lg-[#333333]-extrabold-0">
+              其他服务
+            </div>
+            <div class="flex justify-between">
+              <div class="center flex-col" @click="openGroupQRCode = true">
+                <div class="mb-2 h-6 w-6">
+                  <image src="@src/assets/images/wechat.svg" alt="" class="h-6 w-6" />
+                </div>
+                <label class="typography-xs-[#333333]-normal-4">添加备考群</label>
+              </div>
+              <view>
+                <button class="reset-btn" open-type="contact" @contact="toContact">
+                  <div class="center flex-col">
+                    <div class="mb-2 h-6 w-6">
+                      <image src="@src/assets/images/customer_service.svg" alt="" class="h-6 w-6" />
+                    </div>
+                    <label class="typography-xs-[#333333]-normal-4">联系客服</label>
+                  </div>
+                </button>
+              </view>
+              <div class="center flex-col">
+                <div class="mb-2 h-6 w-6">
+                  <image src="@src/assets/images/post.svg" alt="" class="h-6 w-6" />
+                </div>
+                <label class="typography-xs-[#333333]-normal-4">官方公告</label>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+    <wd-popup v-model="openGroupQRCode" custom-style="height:300px; width:300px;border-radius:32rpx;">
+      <div class="h-full center px-5">
+        <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
+        <image src="https://koala.techwork.cloud/assets/group-QRcode.webp" show-menu-by-longpress />
+        <!-- #endif -->
+      </div>
+    </wd-popup>
   </div>
 </template>
 
 <style scoped lang="scss">
+:deep(.contact-btn) {
+  @apply 'hidden'
+}
 .avatar {
   background-image: $avatar-default-image;
 }
+
 .loader {
   display: flex;
   align-items: center;

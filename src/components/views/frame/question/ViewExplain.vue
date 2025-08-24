@@ -112,7 +112,7 @@ export default {
       </div>
       <div class="m-2 flex flex-col typography-default-sm-normal-90-4">
         <div class="mb-4">
-          <label for="更多释义" class="typography-default-lg-extrabold-900-0">更多释义</label>
+          <label for="更多释义" class="typography-default-base-extrabold-900-0">更多释义</label>
         </div>
         <div class="mb-1 flex-start">
           <div class="i-lineicons:gemini" />
@@ -168,9 +168,9 @@ export default {
 }
 /** icon */
 .no-favorite-icon {
-@apply 'i-lets-icons-star-light w-6 h-6  text-[#666666]'
+  @apply 'i-lets-icons-star-light w-6 h-6  text-[#666666]'
 }
 .favorited {
-@apply 'i-lets-icons-star-fill app-active-color h-6 w-6 animate-bounce-in'
+  @apply 'i-lets-icons-star-fill app-active-color h-6 w-6 animate-bounce-in'
 }
 </style>

@@ -20,7 +20,7 @@ const checkLogin = () => {
   const token = uni.getStorageSync('Authorization')
   if (!appSssionExpire.value || !token) {
     // need login confirm auth
-    needLogin.value = true
+    // needLogin.value = true
   }
   else {
     // TODO 加载用户信息
@@ -68,7 +68,7 @@ export default {
         </div>
         <div class="h-[20%] center">
           <div class="typography-base-[#999999]-normal-4">
-            您的登录信息已过期, 需要重新登录
+            您的登录信息已过期，需要重新登录
           </div>
         </div>
         <div class="h-[35%] center flex-row">
@@ -81,7 +81,7 @@ export default {
         <div class="h-[10%]">
           <div class="w-full center">
             <wd-checkbox v-model="needCheckUserPrivacy" :checked-color="checkedColor">
-              <label class="typography-xs-[#999999]-normal-4">
+              <label class="typography-sm-[#999999]-normal-2">
                 登录即表示同意 <span class="text-blue-300" @click="openTerms">《用户协议与隐私政策》</span>
               </label>
             </wd-checkbox>

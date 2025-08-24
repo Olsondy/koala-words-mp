@@ -13,11 +13,13 @@ const clickFavorite = () => {
 const toQuestion = () => {
   router.push(`/pages/question?type=word`)
 }
-
+const showLoadingLogo = ref(true)
 onMounted(() => {
-
+  setTimeout(() => {
+    showLoadingLogo.value = false
+  }, 3000)
 })
-</script>`
+</script>
 
 <!-- 允许样式穿透 -->
 <script lang="ts">
@@ -27,7 +29,7 @@ export default {
 </script>
 
 <template>
-  <div m="x-2 t-4">
+  <div m="x-3 t-4">
     <wd-popup v-model="showRateInfo" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable>
       <div class="m-4">
         <label for="说明" class="typography-default-lg-normal-900-0">说明</label>
@@ -68,7 +70,13 @@ export default {
         </div>
       </div>
     </wd-popup>
-    <div class="h-[75vh] flex flex-col rounded-lg app-bg-color p-3">
+    <div v-if="showLoadingLogo" class="h-[75vh] center">
+      <image
+        src="https://koala.techwork.cloud/assets/koala_logo.webp" alt=""
+        class="h-50 w-50 animate-zoom-in-down animate-duration-2.5s"
+      />
+    </div>
+    <div v-else class="h-[75vh] flex flex-col animate-flip-in-y animate-duration-1s rounded-lg app-bg-color p-3">
       <div class="h-[5%] center flex flex-row">
         <div class="basis-1/3">
           <div class="flex flex-row items-center justify-center">

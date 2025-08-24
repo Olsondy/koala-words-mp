@@ -70,3 +70,13 @@ img,video {
     height: auto
 }
 
+.reset-btn {
+  color: rbga(0, 0, 0, 0.6);
+  background-color: #FFFFFF;
+  padding: 0;
+  margin:0;
+}
+
+.reset-btn::after {
+  border: 0 !important;
+}

@@ -74,8 +74,8 @@ export default {
       v-model="showExplain" position="bottom" custom-style="border-radius:15px 15px 0 0;" closable
       custom-class="explain-panel"
     >
-      <div class="m-1">
-        <label for="查看释义" class="typography-default-lg-extrabold-900-0">查看释义</label>
+      <div class="mx-1 my-3">
+        <label for="查看释义" class="typography-default-base-extrabold-900-0">查看释义</label>
       </div>
       <ViewExplain :type="props.type" class="mt-5 h-[75vh]" />
     </wd-popup>
