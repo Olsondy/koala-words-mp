@@ -158,7 +158,7 @@ export default {
             <div class="h-1/4 typography-lg-[#333333]-extrabold-0">
               其他服务
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-around">
               <div class="center flex-col" @click="openGroupQRCode = true">
                 <div class="mb-2 h-6 w-6">
                   <image src="@src/assets/images/wechat.svg" alt="" class="h-6 w-6" />
