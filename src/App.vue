@@ -28,16 +28,6 @@ onLaunch(() => {
   console.log('================> current appid', accountInfo.miniProgram.appId)
   store.appId = accountInfo.miniProgram.appId
   // #endif
-  // 检查是否首次启动
-  const firstLaunch = uni.getStorageSync('firstLaunch')
-  if (!firstLaunch) {
-    // 首次启动，显示开屏页
-    uni.navigateTo({
-      url: '/pages/splash',
-    })
-    // 存储首次启动标识
-    uni.setStorageSync('firstLaunch', JSON.stringify('ok'))
-  }
 })
 
 onShow(async () => {

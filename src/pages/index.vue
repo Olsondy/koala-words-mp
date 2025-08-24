@@ -1,8 +1,29 @@
 <script setup lang="ts">
 import useStore from '@src/stores'
-import { useMessage } from '@/uni_modules/wot-design-uni'
+// 检查是否首次启动
+const showSlash = ref(false)
+const firstLaunch = uni.getStorageSync('firstLaunch')
+if (!firstLaunch) {
+  showSlash.value = true
+  // 存储首次启动标识
+  uni.setStorageSync('firstLaunch', JSON.stringify('ok'))
+}
 
-const message = useMessage()
+const videoUrl = ref('https://koala.techwork.cloud/assets/splash_koala.mp4')
+const videoReady = ref(false)
+const onVideoLoaded = () => {
+  videoReady.value = true
+}
+const onVideoEnded = () => {
+  showSlash.value = false
+}
+const onErrorVideo = () => {
+  // 没有视频也要跳转
+  setTimeout(() => {
+    showSlash.value = false
+  }, 5000)
+}
+
 const store = useStore()
 // update localStorage with state changes
 store.$subscribe((_mutation, state) => {
@@ -15,127 +36,43 @@ setTimeout(() => {
   // console.log('%c storage loading successfully....', 'padding: 2px 1px; border-radius: 0 3px 3px 0; color: #fff; background: #42c02e; font-weight: bold;')
 }, 2000)
 
-const onChooseAvatar = (e: any) => {
-  console.log('pick avatar', e)
-}
-const pickNickName = (e: any) => {
-  console.log('pick name', e)
-}
-
-const avatarFullUrl = ref('')
-const randnumAvatar = () => {
-  const minCeiled = Math.ceil(0)
-  const maxFloored = Math.floor(15)
-  const fileName = Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled)
-  const staticDomain = import.meta.env.VITE_STORATE_URL
-  avatarFullUrl.value = `${staticDomain}/avatar_${fileName}.webp`
-  // console.log('avatarFullUrl.value', avatarFullUrl.value)
-}
-
-const showAuth = ref(false)
-const sessionExpire = ref(false)
-
-const checkUser = () => {
-  console.log('========= 检查用户登录态是否过期')
-  // #ifdef MP-WEIXIN
-  wx.checkSession({
-    success() {
-      console.log('====== session key not expired')
-      sessionExpire.value = true
-    },
-    fail() {
-      console.log('====== sorry....session key not expired')
-      sessionExpire.value = false
-    },
-  })
-  // #endif
-  const token = uni.getStorageSync('Authorization')
-  if (!sessionExpire.value || !token) {
-    // need login
-    // auth
-    message
-      .show({
-        title: '申请获取以下权限',
-        msg: '获得你的公开信息(昵称、头像)',
-        confirmButtonText: '授权微信登录',
-        confirmButtonProps: {
-          type: 'success',
-        },
-        closeOnClickModal: false,
-      })
-      .then(() => {
-        // store.login().then(() =>{
-
-        // })
-
-        // 加载随机头像
-        randnumAvatar()
-        showAuth.value = true
-      })
-      .catch(() => {
-
-      })
-  }
-  else {
-    // TODO 加载用户信息
-    // const userRes = await LoginApi.getCurrentInfo()
-    // let userInfo: IUser = null
-    // if (userRes && userRes?.success) {
-    //   userInfo = userRes.data
-    // }
-  }
-}
-
 onMounted(() => {
-  checkUser()
+  // preloadVideo()
 })
 </script>
 
+<!-- 允许样式穿透 -->
+<script lang="ts">
+export default {
+  options: { styleIsolation: 'shared' },
+}
+</script>
+
 <template>
-  <wd-message-box />
-  <wd-popup
-    v-model="showAuth" position="bottom" custom-style="height: 350px;border-radius:32rpx;"
-    :close-on-click-modal="false" closable @close="checkUser"
-  >
-    <div class="h-full flex flex-col">
-      // #ifdef MP-WEIXIN
-      <div class="h-[15%] flex items-center">
-        <div class="px-5 typography-default-base-extrabold-900-4">
-          获取您的昵称、头像
-        </div>
-      </div>
-      <div class="h-[15%] center">
-        <div class="typography-xs-[#999999]-normal-4">
-          用户头像、昵称，主要用于向用户提供具有辨识度的用户中心界面
-        </div>
-      </div>
-      <div class="h-[25%] center">
-        <wd-button custom-class="avatar-choose" size="small" open-type="chooseAvatar" @chooseavatar="onChooseAvatar">
-          <image :src="avatarFullUrl" class="h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover" />
-        </wd-button>
-        <div
-          class="relative left-[-25px] top-[30px] h-8 w-8 flex items-center justify-center rounded-full bg-white opacity-90"
-        >
-          <i class="i-hugeicons:pencil-edit-02 h-5 w-5" />
-        </div>
-      </div>
-      <div class="h-[15%] center flex-row">
-        <div class="basis-1/7 typography-sm-[#999999]-normal-4">
-          昵称
-        </div>
-        <div class="basis-2/5">
-          <wd-input type="nickname" placeholder="使用微信昵称" custom-input-class="nickname-input" @blur="pickNickName" />
-        </div>
-      </div>
-      // #endif
-      <div class="h-[15%] w-100 center">
-        <div class="basis-1/3">
-          <koala-btn label="保存" />
-        </div>
-      </div>
+  <!-- 判断展示启动页 -->
+  <view v-if="showSlash" class="h-full w-full bg-white">
+    <div class="h-full w-full center" :class="{ hidden: videoReady }">
+      <image
+        src="https://koala.techwork.cloud/assets/koala_logo.webp" alt=""
+        class="h-50 w-50 animate-zoom-in-down animate-duration-3s"
+      />
     </div>
-  </wd-popup>
-  <Entry class="entry-class" />
+    <video
+      class="poster h-full w-full" :class="[videoReady ? 'visible' : 'hidden']" :src="videoUrl" autoplay
+      :controls="false" :muted="true" :enable-progress-gesture="false" @loadedmetadata="onVideoLoaded"
+      @waiting="videoReady = false" @ended="onVideoEnded" @error="onErrorVideo"
+    />
+    <!-- <video
+      v-if="showVideo" class="h-full w-full" :src="videoUrl" :controls="false" autoplay :muted="muted"
+      object-fit="fill" @loadeddata="onVideoLoaded"
+    /> -->
+  </view>
+  <view v-else>
+    <!-- #ifdef MP-WEIXIN -->
+    <wechat-login/>
+    <!-- #endif -->
+    <Entry class="entry-class" />
+  </view>
 </template>
 
 <route lang="yaml">
@@ -143,10 +80,26 @@ onMounted(() => {
 </route>
 
 <style scoped lang="scss">
-:deep(.avatar-choose) {
-  @apply 'bg-transparent! h-20! w-20! rounded-full!'
+video {
+  transition: opacity 0.5s ease;
 }
-:deep(.nickname-input) {
-  @apply 'border-1! '
+
+video.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+video.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.poster {
+  transition: opacity 0.5s ease;
+}
+
+.poster.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 </style>

@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import useStore from '@src/stores'
-import { useMessage, useToast } from '@/uni_modules/wot-design-uni'
-// const { t } = useI18n()
+
 const store = useStore()
-// const message = useMessage()
-// const toast = useToast()
-const avatarUrl = ref('https://koala.techwork.cloud/0008.jpg')
+const avatarUrl = ref('https://koala.techwork.cloud/assets/avatars/avatar_8.webp')
 // 设置头像图片
 const avatarStyle = computed(() => ({
   'background-image': avatarUrl.value ? `url('${avatarUrl.value}') !important` : null,
@@ -27,21 +23,12 @@ const toUseDuration = () => {
   // 离开页面. 重置容器默认组件
   store.activeSidebarComponent = ''
 }
-
-const toLogin = () => {
-  // login
+const showEditProfile = ref(false)
+const toEditProfile = () => {
+  // #ifdef MP-WEIXIN
+  showEditProfile.value = true
+  // #endif
 }
-
-// const getPhoneNumber = (e: any) => {
-//   console.log('getPhoneNumber', e.detail)
-//   console.log(e.detail.encryptedData) // 获取加密数据
-//   console.log(e.detail.iv) // 获取加密算法的初始向量
-
-//   const { detail: { code, encryptedData, iv, errMsg } } = e
-//   if (errMsg === 'getPhoneNumber:ok') {
-//     // 获取成功，做对应操作
-//   }
-// }
 </script>
 
 <!-- 允许样式穿透 -->
@@ -52,14 +39,17 @@ export default {
 </script>
 
 <template>
+  // #ifdef MP-WEIXIN
+  <wechat-edit-profile v-model="showEditProfile" />
+  // #endif
   <div class="h-full">
-    <div class="h-[12%] flex flex-row py-2">
+    <div class="h-[12%] flex flex-row py-2" @click="toEditProfile">
       <!-- avatar -->
       <div class="center basis-2/5">
         <div :style="avatarStyle" class="avatar h-20 w-20 border border-zinc-100 rounded-full border-solid bg-cover" />
       </div>
-      <div class="flex basis-2/3 flex-col items-start justify-center" @click="toLogin">
-        <label class="mb-5 typography-xl-[#FFFFFF]-extrabold-4">请先登录</label>
+      <div class="flex basis-2/3 flex-col items-start justify-center">
+        <label class="mb-5 typography-lg-[#FFFFFF]-extrabold-4">微信用户</label>
         <div class="center flex-row">
           <div class="basis-1/3">
             <div class="h-6 w-6">
@@ -71,8 +61,8 @@ export default {
           </div>
         </div>
       </div>
-      <div class="center basis-2/6" @click="toLogin">
-        <i class="i-hugeicons:arrow-right-01 h-8 w-8 text-[#333333]" />
+      <div class="center basis-2/6">
+        <i class="i-hugeicons:arrow-right-01 h-8 w-8 app-text-sub-color" />
       </div>
     </div>
     <div class="h-[88%] flex flex-col overflow-y-auto app-bg-color">
@@ -241,7 +231,6 @@ export default {
 }
 
 @keyframes blink {
-
   0%,
   100% {
     opacity: 0;

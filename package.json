@@ -78,12 +78,12 @@
     "@dcloudio/uni-cli-shared": "3.0.0-4070520250711001",
     "@dcloudio/uni-stacktracey": "3.0.0-4070520250711001",
     "@dcloudio/vite-plugin-uni": "3.0.0-4070520250711001",
+    "@iconify-json/bi": "^1.2.0",
     "@iconify-json/carbon": "^1.2.0",
     "@iconify-json/hugeicons": "^1.2.0",
     "@iconify-json/lets-icons": "^1.2.0",
-    "@iconify-json/lineicons": "^1.2.0",
     "@iconify-json/line-md": "^1.2.0",
-    "@iconify-json/bi": "^1.2.0",
+    "@iconify-json/lineicons": "^1.2.0",
     "@mini-types/alipay": "^3.0.14",
     "@uni-helper/eslint-config": "^0.0.6",
     "@uni-helper/uni-env": "^0.1.4",
@@ -111,8 +111,7 @@
     "vue-tsc": "^2.2.0"
   },
   "simple-git-hooks": {
-    "pre-commit": "./.githooks/pre-commit",
-    "vue-tsc": "^2.2.0"
+    "pre-commit": "./.githooks/pre-commit"
   },
   "lint-staged": {
     "*": "eslint --fix"

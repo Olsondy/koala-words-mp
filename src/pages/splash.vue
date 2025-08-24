@@ -1,7 +1,6 @@
 <script setup lang="ts">
-const videoUrl = ref('https://koala.techwork.cloud/splash_koala_compressed.mp4')
+const videoUrl = ref('https://koala.techwork.cloud/splash_koala.mp4')
 
-const videoPlayer = ref()
 const videoReady = ref(false)
 const onVideoLoaded = () => {
   setTimeout(() => {
@@ -36,15 +35,16 @@ export default {
 
 <template>
   <view class="h-full w-full bg-white">
-    <div :class="{ hidden: videoReady }" class="poster absolute left-0 top-0 h-full w-full center">
+    <div class="h-full w-full center" :class="{ hidden: videoReady }">
       <image
-        src="@src/assets/images/logo.png" alt=""
+        src="https://koala.techwork.cloud/assets/koala_logo.webp" alt=""
         class="h-50 w-50 animate-zoom-in-down animate-duration-2s rounded-full"
       />
     </div>
     <video
-      ref="videoPlayer" class="h-full w-full" :class="[videoReady ? 'visible' : 'hidden']" :src="videoUrl" autoplay
-      :controls="false" :muted="true" object-fit="fill" @loadedmetadata="onVideoLoaded" @ended="onVideoEnded" @error="onErrorVideo"
+      class="h-full w-full" :class="[videoReady ? 'visible' : 'hidden']" :src="videoUrl" autoplay :controls="false"
+      :muted="true" :enable-progress-gesture="false" @loadedmetadata="onVideoLoaded" @ended="onVideoEnded"
+      @error="onErrorVideo"
     />
     <!-- <video
       v-if="showVideo" class="h-full w-full" :src="videoUrl" :controls="false" autoplay :muted="muted"

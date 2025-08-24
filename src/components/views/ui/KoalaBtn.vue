@@ -5,9 +5,17 @@ const props = defineProps<{
   sizes?: string
   animateClass?: string
   customerClass?: string
+  disabled?: false | true
 }>()
 const emit = defineEmits(['click'])
-const colorClass = ref(props.color ? props.color : 'bg-black text-white')
+const handlerClick = () => {
+  console.log('disabled', props.disabled)
+  if (!props.disabled) {
+    emit('click')
+  }
+}
+
+const colorClass = ref(props.color ? props.color : 'app-btn-color text-white')
 
 const fontSize = computed(() => {
   if (props.sizes === 'small') {
@@ -28,6 +36,10 @@ const sizeClass = computed(() => {
   }
   return 'h-10'
 })
+
+const disabledClass = computed(() => {
+  return props.disabled ? 'opacity-60!' : ''
+})
 </script>
 
 <!-- 允许样式穿透 -->
@@ -38,7 +50,7 @@ export default {
 </script>
 
 <template>
-  <div class="w-full flex rounded-full" :class="[colorClass, sizeClass, animateClass, customerClass]" @click="emit('click')">
+  <div class="w-full flex rounded-full" :class="[colorClass, sizeClass, animateClass, customerClass, disabledClass]" @click="handlerClick">
     <div class="inner w-full center">
       <span :class="fontSize">{{ label }}</span>
       <slot />

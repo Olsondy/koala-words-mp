@@ -24,12 +24,9 @@
     }
   },
   "sidebar": {
-    "dashboard": "首页",
-    "document": "文档",
-    "messages": "消息",
-    "workflow": "审批流",
-    "contacts": "通讯录",
-    "profile": "设置"
+    "favorite": "收藏",
+    "dashboard": "首頁",
+    "profile": "我的"
   },
   "login": {
     "welcomeTitle": "你好，",

@@ -5,7 +5,7 @@ import { Pagination } from '@zebra-ui/swiper/modules'
 import useStore from '@src/stores'
 
 const store = useStore()
-const bgUrl = ref('https://koala.techwork.cloud/index_bg_new.webp')
+const bgUrl = ref('https://koala.techwork.cloud/assets/book_bg.webp')
 
 const modules = ref([Pagination])
 const list = ref(

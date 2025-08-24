@@ -64,6 +64,7 @@
       "bigPackageSizeSupport": true
     },
     "usingComponents": true
+    "__usePrivacyCheck__": true
   },
   "mp-alipay": {
     "usingComponents": true

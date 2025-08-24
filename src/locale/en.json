@@ -25,9 +25,9 @@
     }
   },
   "sidebar": {
-    "favorite": "Favorite",
-    "dashboard": "Home",
-    "profile": "Profile"
+    "favorite": "收藏",
+    "dashboard": "首页",
+    "profile": "我的"
   },
   "login": {
     "welcomeTitle": "Hi，",

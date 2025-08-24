@@ -24,6 +24,8 @@ declare module 'vue' {
     Sidebar: typeof import('./components/views/frame/sidebar/index.vue')['default']
     Subject: typeof import('./components/views/frame/question/Subject.vue')['default']
     ViewExplain: typeof import('./components/views/frame/question/ViewExplain.vue')['default']
+    WechatEditProfile: typeof import('./components/views/frame/sidebar/profile/WechatEditProfile.vue')['default']
+    WechatLogin: typeof import('./components/views/frame/login/WechatLogin.vue')['default']
     WordsCard: typeof import('./components/views/frame/home/WordsCard.vue')['default']
   }
 }
